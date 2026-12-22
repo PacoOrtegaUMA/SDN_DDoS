@@ -1,0 +1,31 @@
+% tabla_semillas.tex - pasoB4_estabilidad_syn.py v1.0 (2026-11-13)
+\begin{table}[!t]
+\centering
+\caption{Media $\pm$ desviaci\'on de 5 entrenamientos con semillas distintas (mismos hiperpar\'ametros) en el d\'ia de test, seg\'un $X$.}
+\label{tab:semillas}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & 0.5\,s & 1\,s & 1.5\,s & 2\,s & 3\,s & 5\,s \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{F1 binario}} \\
+RF & 0.961$\pm$0.035 & 0.939$\pm$0.037 & 0.903$\pm$0.004 & 0.907$\pm$0.008 & 0.932$\pm$0.035 & 0.897$\pm$0.001 \\
+XGBoost & 0.981$\pm$0.030 & 0.999$\pm$0.001 & 0.944$\pm$0.030 & 1.000$\pm$0.000 & 0.917$\pm$0.040 & 0.906$\pm$0.016 \\
+SVM & 0.999$\pm$0.000 & 0.990$\pm$0.017 & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.998$\pm$0.000 & 1.000$\pm$0.000 \\
+DNN & 0.999$\pm$0.000 & 1.000$\pm$0.000 & 0.999$\pm$0.001 & 1.000$\pm$0.000 & 0.998$\pm$0.000 & 1.000$\pm$0.000 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Detecci\'on de Syn (\%)}} \\
+RF & 63$\pm$32 & 40$\pm$36 & 5$\pm$4 & 8$\pm$7 & 32$\pm$34 & 3$\pm$0 \\
+XGBoost & 85$\pm$30 & 100$\pm$0 & 44$\pm$30 & 100$\pm$0 & 21$\pm$38 & 10$\pm$15 \\
+SVM & 100$\pm$0 & 91$\pm$18 & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 \\
+DNN & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 & 100$\pm$0 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{F1 binario sin Syn}} \\
+RF & 0.997$\pm$0.004 & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.001 & 1.000$\pm$0.000 \\
+XGBoost & 0.996$\pm$0.004 & 0.998$\pm$0.001 & 0.999$\pm$0.000 & 1.000$\pm$0.000 & 0.997$\pm$0.004 & 1.000$\pm$0.000 \\
+SVM & 0.999$\pm$0.001 & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.997$\pm$0.000 & 1.000$\pm$0.000 \\
+DNN & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.999$\pm$0.001 & 1.000$\pm$0.000 & 0.998$\pm$0.001 & 1.000$\pm$0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

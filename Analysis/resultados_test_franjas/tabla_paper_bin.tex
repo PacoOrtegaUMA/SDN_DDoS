@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Performance of the baseline models (CICFlowMeter features) on the test day, binary classification.}
+\label{tab:baseline_bin}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Accuracy & Precision & Recall & F1-score & FPR & Time (ms) \\
+\midrule
+RF & \textbf{0.9984} & \textbf{0.9987} & 0.9982 & \textbf{0.9984} & \textbf{0.0013} & 8.13 \\
+XGBoost & 0.9959 & 0.9939 & 0.9979 & 0.9959 & 0.0061 & \textbf{2.55} \\
+SVM & 0.9971 & 0.9945 & 0.9996 & 0.9971 & 0.0055 & 3.72 \\
+DNN & 0.9969 & 0.9940 & \textbf{0.9998} & 0.9969 & 0.0060 & 6.49 \\
+\bottomrule
+\end{tabular}
+\end{table}

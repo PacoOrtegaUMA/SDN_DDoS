@@ -1,0 +1,84 @@
+paso4_evalua_test.py v1.3  (2026-11-13 11:24)  CPU: Intel(R) Core(TM) Ultra 7 255H, 16 hilos
+Modelos: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/modelos_v4_franjas
+Test:    /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_v4_franjas/test_<tarea>.csv
+Fuera de las metricas globales: ninguna
+
+================ bin: TABLA DEL PAPER (test dia 1; Time = ms por lote de 100) -> tabla_paper_bin.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF             0.9984*     0.9987*      0.9982     0.9984*     0.0013*        8.13
+XGBoost         0.9959      0.9939      0.9979      0.9959      0.0061       2.55*
+SVM             0.9971      0.9945      0.9996      0.9971      0.0055        3.72
+DNN             0.9969      0.9940     0.9998*      0.9969      0.0060        6.49
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ bin: test dia 1 (flujos completos), todas las columnas ================
+modelo  flujos    acc  acc_bal  precision  recall     f1  f1_macro  deteccion    fpr  us_fila  ms_lote100  ms_lote100_p99    tam_KB
+    rf   50000 0.9984   0.9984     0.9987  0.9982 0.9984    0.9984     0.9982 0.0013   4.7008      8.1256         16.7226 1495.7256
+   xgb   50000 0.9959   0.9959     0.9939  0.9979 0.9959    0.9959     0.9979 0.0061   1.4990      2.5470         99.3540  252.8428
+   svm   50000 0.9971   0.9971     0.9945  0.9996 0.9971    0.9971     0.9996 0.0055   7.1806      3.7222          3.8890   90.0664
+   dnn   50000 0.9969   0.9969     0.9940  0.9998 0.9969    0.9969     0.9998 0.0060  65.3431      6.4859         20.0945  760.8477
+   knn   50000 0.9957   0.9957     0.9917  0.9998 0.9957    0.9957     0.9998 0.0084  21.7734     24.0536         31.8771 7698.0732
+   cnn   50000 0.9954   0.9954     0.9919  0.9990 0.9954    0.9954     0.9990 0.0082  42.0144      6.1790        167.0049  167.4814
+   gru   50000 0.9992   0.9992     0.9988  0.9996 0.9992    0.9992     0.9996 0.0012  11.5463      9.1510         21.6606   78.5322
+  us_fila: todo el test de golpe con todos los nucleos, preparacion incluida; ms_lote100: 100 filas en un hilo (mediana y p99 de 50); tam_KB: fichero del modelo
+
+--- bin: % de flujos de cada etiqueta clasificados como ataque ---
+modelo      rf    xgb    svm    dnn    knn    cnn    gru
+Label                                                   
+BENIGN  0.0013 0.0061 0.0055 0.0060 0.0084 0.0082 0.0012
+LDAP    1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.9997
+MSSQL   1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.9998
+NetBIOS 1.0000 1.0000 0.9994 1.0000 1.0000 1.0000 1.0000
+Syn     0.9928 0.9917 0.9987 0.9994 0.9994 0.9960 0.9987
+UDP     1.0000 1.0000 1.0000 1.0000 0.9998 1.0000 0.9998
+
+================ multi: TABLA DEL PAPER (test dia 1; Time = ms por lote de 100) -> tabla_paper_multi.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF             0.9928*     0.9928*     0.9928*     0.9928*      0.0028        8.59
+XGBoost         0.9922      0.9923      0.9923      0.9923     0.0023*       3.57*
+SVM             0.9702      0.9711      0.9702      0.9701      0.0032       43.35
+DNN             0.9734      0.9743      0.9734      0.9734      0.0095        6.49
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ multi: test dia 1 (flujos completos), todas las columnas ================
+modelo  flujos    acc  acc_bal  precision  recall     f1  f1_macro  deteccion    fpr  us_fila  ms_lote100  ms_lote100_p99     tam_KB
+    rf  100000 0.9928   0.9928     0.9928  0.9928 0.9928    0.9928     0.9999 0.0028   2.7670      8.5853         17.1703  5205.2588
+   xgb  100000 0.9922   0.9923     0.9923  0.9923 0.9923    0.9923     1.0000 0.0023   2.4456      3.5742          4.4720  2426.2139
+   svm  100000 0.9702   0.9702     0.9711  0.9702 0.9701    0.9701     0.9973 0.0032 476.5853     43.3461        439.2923  5850.0439
+   dnn  100000 0.9734   0.9734     0.9743  0.9734 0.9734    0.9734     1.0000 0.0095  16.3493      6.4923        159.6348   763.1436
+   knn  100000 0.9750   0.9750     0.9752  0.9750 0.9750    0.9750     0.9999 0.0087  48.8299     25.1685         33.4812 15309.7871
+   cnn  100000 0.9712   0.9712     0.9721  0.9712 0.9712    0.9712     0.9999 0.0094  15.1483      8.0487         20.6072   168.0908
+   gru  100000 0.9606   0.9606     0.9612  0.9606 0.9605    0.9605     0.9968 0.0193   4.9657      6.9351          8.0895    79.1426
+  us_fila: todo el test de golpe con todos los nucleos, preparacion incluida; ms_lote100: 100 filas en un hilo (mediana y p99 de 50); tam_KB: fichero del modelo
+
+--- multi: % de flujos de cada etiqueta clasificados como ataque ---
+modelo      rf    xgb    svm    dnn    knn    cnn    gru
+Label                                                   
+BENIGN  0.0028 0.0023 0.0032 0.0095 0.0087 0.0094 0.0193
+LDAP    1.0000 1.0000 0.9984 1.0000 1.0000 1.0000 0.9998
+MSSQL   0.9999 0.9999 0.9952 0.9999 1.0000 0.9999 0.9858
+NetBIOS 0.9998 0.9998 0.9964 0.9998 1.0000 1.0000 0.9928
+Syn     0.9998 1.0000 0.9960 1.0000 0.9999 0.9998 0.9977
+UDP     1.0000 1.0000 0.9992 1.0000 1.0000 1.0000 1.0000
+
+--- multi: % de flujos de cada etiqueta que van a su clase correcta ---
+modelo      rf    xgb    svm    dnn    knn    cnn    gru
+Label                                                   
+BENIGN  0.9972 0.9977 0.9968 0.9905 0.9913 0.9906 0.9807
+LDAP    0.9939 0.9936 0.9917 0.9890 0.8776 0.9892 0.9878
+MSSQL   0.9827 0.9712 0.7475 0.7728 0.9412 0.7565 0.7610
+NetBIOS 0.9988 0.9987 0.9934 0.9986 0.9980 0.9984 0.9498
+Syn     0.9998 1.0000 0.9960 1.0000 0.9999 0.9998 0.9974
+UDP     0.9823 0.9835 0.9772 0.9831 0.9699 0.9796 0.9646
+
+--- multi: clase a la que van la mayoria de los flujos de cada etiqueta ---
+modelo                   rf                 xgb                 svm                 dnn                 knn                 cnn                 gru
+Label                                                                                                                                              
+BENIGN       benigno (100%)      benigno (100%)      benigno (100%)       benigno (99%)       benigno (99%)       benigno (99%)       benigno (98%)
+LDAP        reflexion (99%)     reflexion (99%)     reflexion (99%)     reflexion (99%)     reflexion (88%)     reflexion (99%)     reflexion (99%)
+MSSQL       reflexion (98%)     reflexion (97%)     reflexion (75%)     reflexion (77%)     reflexion (94%)     reflexion (76%)     reflexion (76%)
+NetBIOS    reflexion (100%)    reflexion (100%)     reflexion (99%)    reflexion (100%)    reflexion (100%)    reflexion (100%)     reflexion (95%)
+Syn      exploit-tcp (100%)  exploit-tcp (100%)  exploit-tcp (100%)  exploit-tcp (100%)  exploit-tcp (100%)  exploit-tcp (100%)  exploit-tcp (100%)
+UDP       exploit-udp (98%)   exploit-udp (98%)   exploit-udp (98%)   exploit-udp (98%)   exploit-udp (97%)   exploit-udp (98%)   exploit-udp (96%)
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/resultados_test_franjas/

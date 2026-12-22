@@ -1,0 +1,408 @@
+
+
+######## Ejecucion 2026-11-12 23:07  pasoB2_entrena_modelos.py v1.5  TAREAS=['bin', 'multi']  MODELOS=['rf']  AJUSTE=True  PESOS=True  ONEHOT_PROTO=True ########
+
+################ TAREA bin ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_bin.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno    21427
+ataque     11884
+Validacion:
+benigno    3573
+ataque     2005
+Ajuste rf: 20,000 filas, 5 particiones por bloques de 60 s, 26 s. Mejor F1 macro CV=0.9994 con {'max_depth': 10, 'max_features': 'sqrt', 'min_samples_leaf': 1}
+
+===== bin | rf (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9939    1.0000    0.9969      3573
+      ataque     1.0000    0.9890    0.9945      2005
+
+    accuracy                         0.9961      5578
+   macro avg     0.9969    0.9945    0.9957      5578
+weighted avg     0.9961    0.9961    0.9961      5578
+Matriz (filas real, columnas predicha). Orden: benigno, ataque
+[[3573    0]
+ [  22 1983]]
+FPR=0.0000  det=0.9890  t_train=0.5s  tam=949KB  6.16 us/fila  4.50 ms/lote de 100
+
+################ TAREA multi ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_multi.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno             21426
+reflexion-tcpudp     4104
+reflexion-udp        3503
+reflexion-tcp        2160
+exploit-udp          1595
+exploit-tcp           540
+Validacion:
+benigno             3574
+reflexion-tcpudp     718
+reflexion-udp        600
+reflexion-tcp        360
+exploit-udp          240
+exploit-tcp           69
+Ajuste rf: 20,000 filas, 5 particiones por bloques de 60 s, 30 s. Mejor F1 macro CV=0.9016 con {'max_depth': 10, 'max_features': 0.5, 'min_samples_leaf': 5}
+
+===== multi | rf (validacion) =====
+                  precision    recall  f1-score   support
+
+         benigno     0.9983    0.9989    0.9986      3574
+     exploit-tcp     0.9394    0.8986    0.9185        69
+     exploit-udp     0.6566    0.9958    0.7914       240
+   reflexion-tcp     0.9958    0.6528    0.7886       360
+reflexion-tcpudp     0.9986    1.0000    0.9993       718
+   reflexion-udp     1.0000    1.0000    1.0000       600
+
+        accuracy                         0.9754      5561
+       macro avg     0.9314    0.9243    0.9161      5561
+    weighted avg     0.9829    0.9754    0.9753      5561
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion-tcp, reflexion-tcpudp, reflexion-udp
+[[3570    4    0    0    0    0]
+ [   6   62    0    0    1    0]
+ [   0    0  239    1    0    0]
+ [   0    0  125  235    0    0]
+ [   0    0    0    0  718    0]
+ [   0    0    0    0    0  600]]
+FPR=0.0011  det=0.9970  t_train=0.6s  tam=2558KB  10.54 us/fila  4.83 ms/lote de 100
+
+
+######## Ejecucion 2026-11-13 06:59  pasoB2_entrena_modelos.py v1.5  TAREAS=['bin', 'multi']  MODELOS=['rf', 'xgb', 'svm', 'dnn']  AJUSTE=True  PESOS=True  ONEHOT_PROTO=True ########
+
+################ TAREA bin ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_bin.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno    21427
+ataque     11884
+Validacion:
+benigno    3573
+ataque     2005
+Ajuste xgb: 20,000 filas, 5 particiones por bloques de 60 s, 7 s. Mejor F1 macro CV=0.9993 con {'learning_rate': 0.3, 'max_depth': 4, 'n_estimators': 200}
+
+===== bin | xgb (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9936    0.9997    0.9967      3573
+      ataque     0.9995    0.9885    0.9940      2005
+
+    accuracy                         0.9957      5578
+   macro avg     0.9965    0.9941    0.9953      5578
+weighted avg     0.9957    0.9957    0.9957      5578
+Matriz (filas real, columnas predicha). Orden: benigno, ataque
+[[3572    1]
+ [  23 1982]]
+FPR=0.0003  det=0.9885  t_train=0.6s  tam=172KB  0.32 us/fila  0.13 ms/lote de 100
+Ajuste svm: 20,000 filas, 5 particiones por bloques de 60 s, 1 s. Mejor F1 macro CV=0.9996 con {'C': 10, 'gamma': 'scale'}
+
+===== bin | svm (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9942    1.0000    0.9971      3573
+      ataque     1.0000    0.9895    0.9947      2005
+
+    accuracy                         0.9962      5578
+   macro avg     0.9971    0.9948    0.9959      5578
+weighted avg     0.9963    0.9962    0.9962      5578
+Matriz (filas real, columnas predicha). Orden: benigno, ataque
+[[3573    0]
+ [  21 1984]]
+FPR=0.0000  det=0.9895  t_train=0.1s  tam=10KB  1.51 us/fila  0.20 ms/lote de 100
+
+===== bin | dnn (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9969    0.9997    0.9983      3573
+      ataque     0.9995    0.9945    0.9970      2005
+
+    accuracy                         0.9978      5578
+   macro avg     0.9982    0.9971    0.9977      5578
+weighted avg     0.9979    0.9978    0.9978      5578
+Matriz (filas real, columnas predicha). Orden: benigno, ataque
+[[3572    1]
+ [  11 1994]]
+FPR=0.0003  det=0.9945  t_train=11.3s  tam=599KB  4.59 us/fila  0.81 ms/lote de 100
+
+################ TAREA multi ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_multi.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno             21426
+reflexion-tcpudp     4104
+reflexion-udp        3503
+reflexion-tcp        2160
+exploit-udp          1595
+exploit-tcp           540
+Validacion:
+benigno             3574
+reflexion-tcpudp     718
+reflexion-udp        600
+reflexion-tcp        360
+exploit-udp          240
+exploit-tcp           69
+Ajuste xgb: 20,000 filas, 5 particiones por bloques de 60 s, 21 s. Mejor F1 macro CV=0.9062 con {'learning_rate': 0.05, 'max_depth': 4, 'n_estimators': 200}
+
+===== multi | xgb (validacion) =====
+                  precision    recall  f1-score   support
+
+         benigno     0.9992    1.0000    0.9996      3574
+     exploit-tcp     1.0000    0.9565    0.9778        69
+     exploit-udp     0.6556    0.9833    0.7867       240
+   reflexion-tcp     0.9833    0.6556    0.7867       360
+reflexion-tcpudp     1.0000    1.0000    1.0000       718
+   reflexion-udp     1.0000    1.0000    1.0000       600
+
+        accuracy                         0.9764      5561
+       macro avg     0.9397    0.9326    0.9251      5561
+    weighted avg     0.9835    0.9764    0.9764      5561
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion-tcp, reflexion-tcpudp, reflexion-udp
+[[3574    0    0    0    0    0]
+ [   3   66    0    0    0    0]
+ [   0    0  236    4    0    0]
+ [   0    0  124  236    0    0]
+ [   0    0    0    0  718    0]
+ [   0    0    0    0    0  600]]
+FPR=0.0000  det=0.9985  t_train=3.2s  tam=1386KB  1.66 us/fila  0.74 ms/lote de 100
+Ajuste svm: 20,000 filas, 5 particiones por bloques de 60 s, 6 s. Mejor F1 macro CV=0.8998 con {'C': 100, 'gamma': 1}
+
+===== multi | svm (validacion) =====
+                  precision    recall  f1-score   support
+
+         benigno     0.9983    0.9997    0.9990      3574
+     exploit-tcp     1.0000    0.9130    0.9545        69
+     exploit-udp     0.6434    1.0000    0.7830       240
+   reflexion-tcp     0.9911    0.6167    0.7603       360
+reflexion-tcpudp     0.9945    0.9986    0.9965       718
+   reflexion-udp     0.9983    1.0000    0.9992       600
+
+        accuracy                         0.9737      5561
+       macro avg     0.9376    0.9213    0.9154      5561
+    weighted avg     0.9821    0.9737    0.9734      5561
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion-tcp, reflexion-tcpudp, reflexion-udp
+[[3573    0    0    1    0    0]
+ [   6   63    0    0    0    0]
+ [   0    0  240    0    0    0]
+ [   0    0  133  222    4    1]
+ [   0    0    0    1  717    0]
+ [   0    0    0    0    0  600]]
+FPR=0.0003  det=0.9970  t_train=2.8s  tam=483KB  77.33 us/fila  7.80 ms/lote de 100
+
+===== multi | dnn (validacion) =====
+                  precision    recall  f1-score   support
+
+         benigno     0.9994    0.9994    0.9994      3574
+     exploit-tcp     1.0000    0.9710    0.9853        69
+     exploit-udp     0.6417    1.0000    0.7818       240
+   reflexion-tcp     0.9912    0.6278    0.7687       360
+reflexion-tcpudp     1.0000    1.0000    1.0000       718
+   reflexion-udp     1.0000    1.0000    1.0000       600
+
+        accuracy                         0.9752      5561
+       macro avg     0.9387    0.9330    0.9225      5561
+    weighted avg     0.9836    0.9752    0.9751      5561
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion-tcp, reflexion-tcpudp, reflexion-udp
+[[3572    0    0    2    0    0]
+ [   2   67    0    0    0    0]
+ [   0    0  240    0    0    0]
+ [   0    0  134  226    0    0]
+ [   0    0    0    0  718    0]
+ [   0    0    0    0    0  600]]
+FPR=0.0006  det=0.9990  t_train=23.1s  tam=606KB  4.63 us/fila  0.90 ms/lote de 100
+
+
+######## Ejecucion 2026-11-13 10:09  pasoB2_entrena_modelos.py v1.6  TAREAS=['multi']  MODELOS=['rf', 'xgb', 'svm', 'dnn']  AJUSTE=True  PESOS=True  ONEHOT_PROTO=True ########
+
+################ TAREA multi ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_multi.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno        21429
+reflexion       9816
+exploit-udp     1595
+exploit-tcp      489
+Validacion:
+benigno        3571
+reflexion      1629
+exploit-udp     240
+exploit-tcp     120
+Ajuste rf: 20,000 filas, 5 particiones por bloques de 60 s, 41 s. Mejor F1 macro CV=0.9265 con {'max_depth': 20, 'max_features': 'sqrt', 'min_samples_leaf': 5}
+
+===== multi | rf (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9939    1.0000    0.9969      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.5189    0.8000    0.6295       240
+   reflexion     0.9675    0.8772    0.9202      1629
+
+    accuracy                         0.9554      5560
+   macro avg     0.8701    0.9193    0.8866      5560
+weighted avg     0.9658    0.9554    0.9586      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  192   48]
+ [  22    0  178 1429]]
+FPR=0.0000  det=0.9889  t_train=1.1s  tam=6859KB  20.34 us/fila  5.00 ms/lote de 100
+Ajuste xgb: 20,000 filas, 5 particiones por bloques de 60 s, 27 s. Mejor F1 macro CV=0.9530 con {'learning_rate': 0.05, 'max_depth': 4, 'n_estimators': 200}
+
+===== multi | xgb (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9939    1.0000    0.9969      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.4974    0.7875    0.6097       240
+   reflexion     0.9652    0.8692    0.9147      1629
+
+    accuracy                         0.9525      5560
+   macro avg     0.8641    0.9142    0.8803      5560
+weighted avg     0.9642    0.9525    0.9562      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  189   51]
+ [  22    0  191 1416]]
+FPR=0.0000  det=0.9889  t_train=3.0s  tam=942KB  1.81 us/fila  0.66 ms/lote de 100
+Ajuste svm: 20,000 filas, 5 particiones por bloques de 60 s, 7 s. Mejor F1 macro CV=0.9217 con {'C': 100, 'gamma': 1}
+
+===== multi | svm (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9925    0.9994    0.9960      3571
+ exploit-tcp     0.9836    1.0000    0.9917       120
+ exploit-udp     0.4807    0.9833    0.6457       240
+   reflexion     0.9970    0.8269    0.9040      1629
+
+    accuracy                         0.9482      5560
+   macro avg     0.8634    0.9524    0.8844      5560
+weighted avg     0.9715    0.9482    0.9538      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3569    2    0    0]
+ [   0  120    0    0]
+ [   0    0  236    4]
+ [  27    0  255 1347]]
+FPR=0.0006  det=0.9864  t_train=1.4s  tam=304KB  51.19 us/fila  5.19 ms/lote de 100
+
+===== multi | dnn (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9983    1.0000    0.9992      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.3665    0.9833    0.5339       240
+   reflexion     0.9967    0.7459    0.8532      1629
+
+    accuracy                         0.9248      5560
+   macro avg     0.8404    0.9323    0.8466      5560
+weighted avg     0.9706    0.9248    0.9363      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  236    4]
+ [   6    0  408 1215]]
+FPR=0.0000  det=0.9970  t_train=24.7s  tam=604KB  9.65 us/fila  0.80 ms/lote de 100
+
+
+######## Ejecucion 2026-11-13 10:30  pasoB2_entrena_modelos.py v1.6  TAREAS=['multi']  MODELOS=['rf', 'xgb', 'svm', 'dnn']  AJUSTE=True  PESOS=True  ONEHOT_PROTO=True ########
+
+################ TAREA multi ################
+Train: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_openflow/X0.5/train_multi.csv
+Features (12): ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+Filas descartadas por NaN/Inf: 0
+Particion entrenamiento/validacion por bloques de 60 s (480 bloques)
+Entrenamiento:
+benigno        21429
+reflexion       9816
+exploit-udp     1595
+exploit-tcp      489
+Validacion:
+benigno        3571
+reflexion      1629
+exploit-udp     240
+exploit-tcp     120
+Ajuste rf: 20,000 filas, 5 particiones por bloques de 60 s, 43 s. Mejor F1 macro CV=0.9265 con {'max_depth': 20, 'max_features': 'sqrt', 'min_samples_leaf': 5}
+
+===== multi | rf (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9939    1.0000    0.9969      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.5189    0.8000    0.6295       240
+   reflexion     0.9675    0.8772    0.9202      1629
+
+    accuracy                         0.9554      5560
+   macro avg     0.8701    0.9193    0.8866      5560
+weighted avg     0.9658    0.9554    0.9586      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  192   48]
+ [  22    0  178 1429]]
+FPR=0.0000  det=0.9889  t_train=0.6s  tam=6859KB  22.80 us/fila  7.41 ms/lote de 100
+Ajuste xgb: 20,000 filas, 5 particiones por bloques de 60 s, 28 s. Mejor F1 macro CV=0.9530 con {'learning_rate': 0.05, 'max_depth': 4, 'n_estimators': 200}
+
+===== multi | xgb (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9939    1.0000    0.9969      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.4974    0.7875    0.6097       240
+   reflexion     0.9652    0.8692    0.9147      1629
+
+    accuracy                         0.9525      5560
+   macro avg     0.8641    0.9142    0.8803      5560
+weighted avg     0.9642    0.9525    0.9562      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  189   51]
+ [  22    0  191 1416]]
+FPR=0.0000  det=0.9889  t_train=3.2s  tam=942KB  2.69 us/fila  0.94 ms/lote de 100
+Ajuste svm: 20,000 filas, 5 particiones por bloques de 60 s, 7 s. Mejor F1 macro CV=0.9217 con {'C': 100, 'gamma': 1}
+
+===== multi | svm (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9925    0.9994    0.9960      3571
+ exploit-tcp     0.9836    1.0000    0.9917       120
+ exploit-udp     0.4807    0.9833    0.6457       240
+   reflexion     0.9970    0.8269    0.9040      1629
+
+    accuracy                         0.9482      5560
+   macro avg     0.8634    0.9524    0.8844      5560
+weighted avg     0.9715    0.9482    0.9538      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3569    2    0    0]
+ [   0  120    0    0]
+ [   0    0  236    4]
+ [  27    0  255 1347]]
+FPR=0.0006  det=0.9864  t_train=1.3s  tam=304KB  51.54 us/fila  5.22 ms/lote de 100
+
+===== multi | dnn (validacion) =====
+              precision    recall  f1-score   support
+
+     benigno     0.9983    1.0000    0.9992      3571
+ exploit-tcp     1.0000    1.0000    1.0000       120
+ exploit-udp     0.3674    0.9875    0.5356       240
+   reflexion     0.9975    0.7459    0.8535      1629
+
+    accuracy                         0.9250      5560
+   macro avg     0.8408    0.9333    0.8471      5560
+weighted avg     0.9709    0.9250    0.9365      5560
+Matriz (filas real, columnas predicha). Orden: benigno, exploit-tcp, exploit-udp, reflexion
+[[3571    0    0    0]
+ [   0  120    0    0]
+ [   0    0  237    3]
+ [   6    0  408 1215]]
+FPR=0.0000  det=0.9970  t_train=25.5s  tam=604KB  7.49 us/fila  1.60 ms/lote de 100

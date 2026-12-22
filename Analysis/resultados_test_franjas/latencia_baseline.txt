@@ -1,0 +1,54 @@
+paso6_latencia_baseline.py v1.0  (2026-11-13 07:37)
+Test: /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/dataset_v4_franjas/test_bin.csv   Timeouts: [1, 5, 10, 30, 60, 120] s
+
+Flujos de ataque del test: cuantos cierran con FIN/RST y cuanto duran
+         flujos  con_FIN_RST  dur_mediana_s
+Label                                      
+LDAP       3125        0.000          0.000
+MSSQL      6250        0.000          0.000
+NetBIOS    3125        0.000          0.000
+Syn        6250        0.391          0.000
+UDP        6250        0.000          0.001
+  rf: hecho
+  xgb: hecho
+  svm: hecho
+  dnn: hecho
+
+Segundos desde el inicio de cada ataque hasta el primer flujo que el baseline puede bloquear
+(resolucion 1 s, la del Timestamp de CICFlowMeter)
+
+rf
+timeout_s  1    5    10   30   60   120
+Label                                  
+LDAP         1    5   10   30   60  120
+MSSQL        1    5   10   30   60  120
+NetBIOS      1    5   10   30   60  120
+Syn          1    1    1    1    1    1
+UDP          1    5   10   30   60  120
+
+xgb
+timeout_s  1    5    10   30   60   120
+Label                                  
+LDAP         1    5   10   30   60  120
+MSSQL        1    5   10   30   60  120
+NetBIOS      1    5   10   30   60  120
+Syn          1    1    1    1    1    1
+UDP          1    5   10   30   60  120
+
+svm
+timeout_s  1    5    10   30   60   120
+Label                                  
+LDAP         1    5   10   30   60  120
+MSSQL        1    5   10   30   60  120
+NetBIOS      1    5   10   30   60  120
+Syn          1    1    1    1    1    1
+UDP          1    5   10   30   60  120
+
+dnn
+timeout_s  1    5    10   30   60   120
+Label                                  
+LDAP         1    5   10   30   60  120
+MSSQL        1    5   10   30   60  120
+NetBIOS      1    5   10   30   60  120
+Syn          1    1    1    1    1    1
+UDP          1    5   10   30   60  120

@@ -1,0 +1,104 @@
+/home/fozamorano/miniforge3/envs/Ken/lib/python3.12/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app /home/fozamorano/Proyectos/DDoS/Emulador/controlador_ddos.py
+loading app /home/fozamorano/Proyectos/DDoS/Emulador/medidor.py
+loading app os_ken.controller.ofp_handler
+instantiating app /home/fozamorano/Proyectos/DDoS/Emulador/controlador_ddos.py of ControladorDDoS
+topologia de HOSTS: 14 enlaces entre switches, 16 hosts; sin barrido ARP
+CSV en /home/fozamorano/Proyectos/DDoS/Emulador/log_ctrl_Comparativa_sindup/*_X1_tree4_20261221_220906.csv
+hosts (/home/fozamorano/Proyectos/DDoS/Emulador/hosts.json): 16 en 8 switches (se sondean solo esos)
+controlador_ddos v2.14: X=1 s, idle=3 s, hard ida=0 s, ventana=desde la instalacion, bin=svm (5.6 KB), multi=xgb, drop hard=20 s, switches=todos
+variables bin: ['ip_proto', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Fwd Packets/s', 'Bwd Packets/s', 'Average Packet Size', 'Down/Up Ratio']
+instantiating app /home/fozamorano/Proyectos/DDoS/Emulador/medidor.py of MedidorDDoS
+medidor v1.4: atacante 10.0.0.1, limite 15 s, salida /home/fozamorano/Proyectos/DDoS/Emulador/log_ctrl_Comparativa_sindup
+instantiating app os_ken.controller.ofp_handler of OFPHandler
+topologia de HOSTS: 14 enlaces entre switches, 16 hosts; sin barrido ARP
+hosts (/home/fozamorano/Proyectos/DDoS/Emulador/hosts.json): 16 en 8 switches (se sondean solo esos)
+ATAQUE 1: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 1: mitigado en 0.702 s (deteccion 0.689 s, sondeo 1, reflexion); CPU media 5.4 % (max 19.0), RSS 381 MB
+ATAQUE 2: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 2: mitigado en 0.757 s (deteccion 0.744 s, sondeo 1, reflexion); CPU media 4.8 % (max 16.0), RSS 381 MB
+ATAQUE 3: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 3: mitigado en 0.195 s (deteccion 0.183 s, sondeo 1, reflexion); CPU media 3.9 % (max 16.0), RSS 381 MB
+ATAQUE 4: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 4: mitigado en 0.261 s (deteccion 0.222 s, sondeo 1, exploit-tcp); CPU media 5.8 % (max 22.0), RSS 381 MB
+ATAQUE 5: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 5: mitigado en 0.324 s (deteccion 0.311 s, sondeo 1, exploit-udp); CPU media 4.2 % (max 18.0), RSS 381 MB
+ATAQUE 6: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 6: mitigado en 0.811 s (deteccion 0.798 s, sondeo 1, reflexion); CPU media 3.4 % (max 11.0), RSS 381 MB
+ATAQUE 7: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 7: mitigado en 0.146 s (deteccion 0.134 s, sondeo 1, reflexion); CPU media 4.5 % (max 15.0), RSS 381 MB
+ATAQUE 8: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 8: mitigado en 0.945 s (deteccion 0.932 s, sondeo 1, reflexion); CPU media 4.2 % (max 15.0), RSS 381 MB
+ATAQUE 9: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 9: mitigado en 0.470 s (deteccion 0.457 s, sondeo 1, exploit-tcp); CPU media 6.7 % (max 42.1), RSS 381 MB
+ATAQUE 10: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 10: mitigado en 0.455 s (deteccion 0.443 s, sondeo 1, exploit-udp); CPU media 4.2 % (max 17.0), RSS 381 MB
+ATAQUE 11: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 11: mitigado en 0.587 s (deteccion 0.574 s, sondeo 1, reflexion); CPU media 4.8 % (max 17.0), RSS 381 MB
+ATAQUE 12: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 12: mitigado en 0.706 s (deteccion 0.694 s, sondeo 1, reflexion); CPU media 4.2 % (max 16.0), RSS 381 MB
+ATAQUE 13: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 13: mitigado en 0.340 s (deteccion 0.328 s, sondeo 1, reflexion); CPU media 3.2 % (max 14.0), RSS 381 MB
+ATAQUE 14: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 14: mitigado en 0.531 s (deteccion 0.530 s, sondeo 1, exploit-tcp); CPU media 5.6 % (max 26.0), RSS 381 MB
+ATAQUE 15: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 15: mitigado en 0.886 s (deteccion 0.874 s, sondeo 1, exploit-udp); CPU media 4.0 % (max 15.0), RSS 381 MB
+ATAQUE 16: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 16: mitigado en 0.514 s (deteccion 0.501 s, sondeo 1, reflexion); CPU media 4.7 % (max 15.0), RSS 381 MB
+ATAQUE 17: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 17: mitigado en 0.733 s (deteccion 0.720 s, sondeo 1, reflexion); CPU media 4.9 % (max 16.0), RSS 381 MB
+ATAQUE 18: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 18: mitigado en 0.771 s (deteccion 0.759 s, sondeo 1, reflexion); CPU media 4.2 % (max 16.0), RSS 381 MB
+ATAQUE 19: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 19: mitigado en 0.272 s (deteccion 0.266 s, sondeo 1, exploit-tcp); CPU media 5.8 % (max 27.0), RSS 381 MB
+ATAQUE 20: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 20: mitigado en 0.147 s (deteccion 0.136 s, sondeo 1, reflexion); CPU media 3.9 % (max 15.0), RSS 381 MB
+ATAQUE 21: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 21: mitigado en 0.312 s (deteccion 0.300 s, sondeo 1, reflexion); CPU media 4.8 % (max 16.0), RSS 381 MB
+ATAQUE 22: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 22: mitigado en 0.355 s (deteccion 0.343 s, sondeo 1, reflexion); CPU media 4.4 % (max 16.0), RSS 381 MB
+ATAQUE 23: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 23: mitigado en 0.167 s (deteccion 0.155 s, sondeo 1, reflexion); CPU media 3.9 % (max 14.0), RSS 381 MB
+ATAQUE 24: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 24: mitigado en 0.907 s (deteccion 0.894 s, sondeo 1, exploit-tcp); CPU media 5.8 % (max 30.1), RSS 381 MB
+ATAQUE 25: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 25: mitigado en 0.597 s (deteccion 0.585 s, sondeo 1, exploit-udp); CPU media 3.6 % (max 15.0), RSS 381 MB
+ATAQUE 26: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 26: mitigado en 0.031 s (deteccion 0.026 s, sondeo 1, reflexion); CPU media 4.4 % (max 15.0), RSS 381 MB
+ATAQUE 27: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 27: mitigado en 1.052 s (deteccion 0.895 s, sondeo 1, reflexion); CPU media 4.8 % (max 19.3), RSS 381 MB
+ATAQUE 28: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 28: mitigado en 0.690 s (deteccion 0.678 s, sondeo 1, reflexion); CPU media 4.4 % (max 15.0), RSS 381 MB
+ATAQUE 29: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 29: mitigado en 0.316 s (deteccion 0.305 s, sondeo 1, exploit-tcp); CPU media 6.4 % (max 30.1), RSS 381 MB
+ATAQUE 30: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 30: mitigado en 0.532 s (deteccion 0.396 s, sondeo 1, exploit-udp); CPU media 4.6 % (max 23.0), RSS 381 MB
+ATAQUE 31: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 31: mitigado en 0.870 s (deteccion 0.857 s, sondeo 1, reflexion); CPU media 3.5 % (max 10.0), RSS 381 MB
+ATAQUE 32: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 32: mitigado en 0.811 s (deteccion 0.797 s, sondeo 1, reflexion); CPU media 4.8 % (max 15.0), RSS 381 MB
+ATAQUE 33: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 33: mitigado en 0.947 s (deteccion 0.935 s, sondeo 1, reflexion); CPU media 4.2 % (max 15.0), RSS 381 MB
+ATAQUE 34: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 34: mitigado en 1.491 s (deteccion 1.477 s, sondeo 2, exploit-tcp); CPU media 5.7 % (max 25.0), RSS 381 MB
+ATAQUE 35: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 35: mitigado en 0.110 s (deteccion 0.098 s, sondeo 1, exploit-udp); CPU media 4.1 % (max 16.0), RSS 381 MB
+ATAQUE 36: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 36: mitigado en 0.588 s (deteccion 0.575 s, sondeo 1, reflexion); CPU media 4.6 % (max 16.0), RSS 381 MB
+ATAQUE 37: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 37: mitigado en 1.018 s (deteccion 1.006 s, sondeo 1, reflexion); CPU media 4.0 % (max 17.0), RSS 381 MB
+ATAQUE 38: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 38: mitigado en 0.506 s (deteccion 0.494 s, sondeo 1, reflexion); CPU media 3.7 % (max 14.0), RSS 381 MB
+ATAQUE 39: 10.0.0.1 -> 10.0.0.200 proto 6 (packet-in del switch 4)
+ATAQUE 39: mitigado en 0.834 s (deteccion 0.807 s, sondeo 1, exploit-tcp); CPU media 7.1 % (max 47.1), RSS 382 MB
+ATAQUE 40: 10.0.0.1 -> 10.0.0.200 proto 17 (packet-in del switch 4)
+ATAQUE 40: mitigado en 0.968 s (deteccion 0.947 s, sondeo 1, exploit-udp); CPU media 4.2 % (max 17.0), RSS 382 MB

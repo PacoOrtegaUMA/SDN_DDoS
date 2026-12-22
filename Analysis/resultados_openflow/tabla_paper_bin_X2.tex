@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Performance of the proposed models (OpenFlow counters, $X = 2$~s) on the test day, binary classification.}
+\label{tab:openflow_bin_X2}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Accuracy & Precision & Recall & F1-score & FPR & Time (ms) \\
+\midrule
+RF & 0.9911 & \textbf{1.0000} & 0.8209 & 0.9016 & \textbf{0.0000} & 12.03 \\
+XGBoost & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.0000} & \textbf{1.01} \\
+SVM & 0.9999 & 0.9985 & \textbf{1.0000} & 0.9992 & 0.0001 & 3.12 \\
+DNN & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.0000} & 2.72 \\
+\bottomrule
+\end{tabular}
+\end{table}

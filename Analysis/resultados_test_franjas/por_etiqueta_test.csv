@@ -1,0 +1,85 @@
+tarea,modelo,Label,clase,flujos,como_ataque,clase_correcta,va_sobre_todo_a
+bin,rf,BENIGN,benigno,25000,0.00132,,
+bin,rf,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,rf,MSSQL,reflexion-tcp,6250,1.0,,
+bin,rf,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,rf,Syn,exploit-tcp,6250,0.9928,,
+bin,rf,UDP,exploit-udp,6250,1.0,,
+bin,xgb,BENIGN,benigno,25000,0.00612,,
+bin,xgb,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,xgb,MSSQL,reflexion-tcp,6250,1.0,,
+bin,xgb,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,xgb,Syn,exploit-tcp,6250,0.99168,,
+bin,xgb,UDP,exploit-udp,6250,1.0,,
+bin,svm,BENIGN,benigno,25000,0.00548,,
+bin,svm,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,svm,MSSQL,reflexion-tcp,6250,1.0,,
+bin,svm,NetBIOS,reflexion-tcpudp,3125,0.99936,,
+bin,svm,Syn,exploit-tcp,6250,0.99872,,
+bin,svm,UDP,exploit-udp,6250,1.0,,
+bin,dnn,BENIGN,benigno,25000,0.00604,,
+bin,dnn,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,dnn,MSSQL,reflexion-tcp,6250,1.0,,
+bin,dnn,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,dnn,Syn,exploit-tcp,6250,0.99936,,
+bin,dnn,UDP,exploit-udp,6250,1.0,,
+bin,knn,BENIGN,benigno,25000,0.0084,,
+bin,knn,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,knn,MSSQL,reflexion-tcp,6250,1.0,,
+bin,knn,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,knn,Syn,exploit-tcp,6250,0.99936,,
+bin,knn,UDP,exploit-udp,6250,0.99984,,
+bin,cnn,BENIGN,benigno,25000,0.0082,,
+bin,cnn,LDAP,reflexion-tcpudp,3125,1.0,,
+bin,cnn,MSSQL,reflexion-tcp,6250,1.0,,
+bin,cnn,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,cnn,Syn,exploit-tcp,6250,0.996,,
+bin,cnn,UDP,exploit-udp,6250,1.0,,
+bin,gru,BENIGN,benigno,25000,0.00124,,
+bin,gru,LDAP,reflexion-tcpudp,3125,0.99968,,
+bin,gru,MSSQL,reflexion-tcp,6250,0.99984,,
+bin,gru,NetBIOS,reflexion-tcpudp,3125,1.0,,
+bin,gru,Syn,exploit-tcp,6250,0.99872,,
+bin,gru,UDP,exploit-udp,6250,0.99984,,
+multi,rf,BENIGN,benigno,25000,0.00284,0.99716,benigno (100%)
+multi,rf,LDAP,reflexion,8334,1.0,0.9938804895608351,reflexion (99%)
+multi,rf,MSSQL,reflexion,8333,0.999879995199808,0.9827193087723509,reflexion (98%)
+multi,rf,NetBIOS,reflexion,8333,0.9997599903996159,0.9987999519980799,reflexion (100%)
+multi,rf,Syn,exploit-tcp,25000,0.99976,0.99976,exploit-tcp (100%)
+multi,rf,UDP,exploit-udp,25000,1.0,0.98228,exploit-udp (98%)
+multi,xgb,BENIGN,benigno,25000,0.00232,0.99768,benigno (100%)
+multi,xgb,LDAP,reflexion,8334,1.0,0.9936405087592992,reflexion (99%)
+multi,xgb,MSSQL,reflexion,8333,0.999879995199808,0.9711988479539182,reflexion (97%)
+multi,xgb,NetBIOS,reflexion,8333,0.9997599903996159,0.9986799471978879,reflexion (100%)
+multi,xgb,Syn,exploit-tcp,25000,1.0,1.0,exploit-tcp (100%)
+multi,xgb,UDP,exploit-udp,25000,1.0,0.98348,exploit-udp (98%)
+multi,svm,BENIGN,benigno,25000,0.0032,0.9968,benigno (100%)
+multi,svm,LDAP,reflexion,8334,0.9984401247900168,0.9917206623470123,reflexion (99%)
+multi,svm,MSSQL,reflexion,8333,0.9951998079923197,0.7475099003960158,reflexion (75%)
+multi,svm,NetBIOS,reflexion,8333,0.9963998559942397,0.9933997359894395,reflexion (99%)
+multi,svm,Syn,exploit-tcp,25000,0.99596,0.99596,exploit-tcp (100%)
+multi,svm,UDP,exploit-udp,25000,0.99924,0.97716,exploit-udp (98%)
+multi,dnn,BENIGN,benigno,25000,0.00948,0.99052,benigno (99%)
+multi,dnn,LDAP,reflexion,8334,1.0,0.9889608831293496,reflexion (99%)
+multi,dnn,MSSQL,reflexion,8333,0.999879995199808,0.7728309132365294,reflexion (77%)
+multi,dnn,NetBIOS,reflexion,8333,0.9997599903996159,0.9985599423976959,reflexion (100%)
+multi,dnn,Syn,exploit-tcp,25000,1.0,1.0,exploit-tcp (100%)
+multi,dnn,UDP,exploit-udp,25000,1.0,0.98308,exploit-udp (98%)
+multi,knn,BENIGN,benigno,25000,0.00872,0.99128,benigno (99%)
+multi,knn,LDAP,reflexion,8334,1.0,0.8776097912167027,reflexion (88%)
+multi,knn,MSSQL,reflexion,8333,1.0,0.9411976479059162,reflexion (94%)
+multi,knn,NetBIOS,reflexion,8333,1.0,0.9979599183967359,reflexion (100%)
+multi,knn,Syn,exploit-tcp,25000,0.99988,0.99988,exploit-tcp (100%)
+multi,knn,UDP,exploit-udp,25000,0.99996,0.96992,exploit-udp (97%)
+multi,cnn,BENIGN,benigno,25000,0.00936,0.99064,benigno (99%)
+multi,cnn,LDAP,reflexion,8334,1.0,0.9892008639308856,reflexion (99%)
+multi,cnn,MSSQL,reflexion,8333,0.999879995199808,0.7565102604104165,reflexion (76%)
+multi,cnn,NetBIOS,reflexion,8333,1.0,0.9984399375975039,reflexion (100%)
+multi,cnn,Syn,exploit-tcp,25000,0.9998,0.9998,exploit-tcp (100%)
+multi,cnn,UDP,exploit-udp,25000,1.0,0.97956,exploit-udp (98%)
+multi,gru,BENIGN,benigno,25000,0.01932,0.98068,benigno (98%)
+multi,gru,LDAP,reflexion,8334,0.9997600191984641,0.9877609791216703,reflexion (99%)
+multi,gru,MSSQL,reflexion,8333,0.985839433577343,0.7609504380175207,reflexion (76%)
+multi,gru,NetBIOS,reflexion,8333,0.9927997119884795,0.9498379935197407,reflexion (95%)
+multi,gru,Syn,exploit-tcp,25000,0.99772,0.9974,exploit-tcp (100%)
+multi,gru,UDP,exploit-udp,25000,0.99996,0.96464,exploit-udp (96%)

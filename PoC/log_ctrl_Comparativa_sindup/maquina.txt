@@ -1,0 +1,5 @@
+2026-12-21_19:24:34 X=1 depth=4 m=0.25 perfil=performance enchufado=1 MHz=2785
+2026-12-21_20:05:40 X=1 depth=4 m=0.5 perfil=performance enchufado=1 MHz=2705
+2026-12-21_20:46:46 X=1 depth=4 m=1 perfil=performance enchufado=1 MHz=2378
+2026-12-21_21:27:54 X=1 depth=4 m=2 perfil=performance enchufado=1 MHz=1739
+2026-12-21_22:08:59 X=1 depth=4 m=4 perfil=performance enchufado=1 MHz=1557

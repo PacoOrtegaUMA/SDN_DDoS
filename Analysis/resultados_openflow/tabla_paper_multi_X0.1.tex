@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Performance of the proposed models (OpenFlow counters, $X = 0.1$~s) on the test day, multi-class classification.}
+\label{tab:openflow_multi_X0.1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Accuracy & Precision & Recall & F1-score & FPR & Time (ms) \\
+\midrule
+RF & 0.9828 & 0.9849 & 0.9643 & 0.9733 & 0.0004 & 11.84 \\
+XGBoost & 0.9897 & \textbf{0.9879} & 0.9814 & 0.9845 & \textbf{0.0000} & \textbf{2.16} \\
+SVM & 0.8956 & 0.9338 & 0.7325 & 0.7217 & 0.0006 & 17.14 \\
+DNN & \textbf{0.9927} & 0.9856 & \textbf{0.9934} & \textbf{0.9893} & \textbf{0.0000} & 3.01 \\
+\bottomrule
+\end{tabular}
+\end{table}

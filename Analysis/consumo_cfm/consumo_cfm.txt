@@ -1,0 +1,155 @@
+
+paso5_consumo_cfm.py v1.2  (2026-11-06 19:23)
+TROZO_S=120  JAVA_MEM=16g  MAX_S=1800  nucleos=16  SOLO=None  REPETIR=[('01_12', 'DrDoS_NTP', 0), ('01_12', 'DrDoS_NTP', 1), ('01_12', 'DrDoS_NTP', 2), ('01_12', 'DrDoS_NTP', 3), ('01_12', 'TFTP', 1), ('01_12', 'TFTP', 2), ('01_12', 'TFTP', 3), ('01_12', 'TFTP', 4), ('01_12', 'TFTP', 5), ('01_12', 'TFTP', 6), ('01_12', 'DrDoS_DNS', 0), ('01_12', 'DrDoS_DNS', 1), ('01_12', 'DrDoS_DNS', 2), ('01_12', 'DrDoS_DNS', 3), ('01_12', 'DrDoS_DNS', 4)]
+102 trozos de 120 s por medir (18 ataques)
+Temperatura de la CPU al lanzar: 68 C; antes de cada trozo se espera a bajar de 73 C (como mucho 600 s). Lanzalo con el portatil en reposo.
+Arranque de CICFlowMeter (1 paquete, mediana de 3): 0.32 s, 0.96 s de CPU, 0.09 GB  (se resta a cada trozo)
+
+  1/102 03_11 Portmap trozo 0 (12:43:00 UTC): 0.00 GB, 385 flujos (225 de ataque), 0.4 s, ritmo 0.00, CPU 334% (pico 334%), 0.1 GB [ok]  [5 s enfriando; 52 C al empezar, 52 C max, 1415 MHz]  quedan ~11 min
+  2/102 03_11 Portmap trozo 1 (12:45:00 UTC): 0.00 GB, 517 flujos (230 de ataque), 0.5 s, ritmo 0.00, CPU 290% (pico 290%), 0.2 GB [ok]  [0 s enfriando; 52 C al empezar, 52 C max, 2511 MHz]  quedan ~6 min
+  3/102 03_11 Portmap trozo 2 (12:47:00 UTC): 0.00 GB, 615 flujos (407 de ataque), 0.5 s, ritmo 0.00, CPU 280% (pico 280%), 0.1 GB [ok]  [5 s enfriando; 52 C al empezar, 52 C max, 2174 MHz]  quedan ~7 min
+  4/102 03_11 Portmap trozo 3 (12:49:00 UTC): 0.00 GB, 486 flujos (203 de ataque), 0.5 s, ritmo 0.00, CPU 297% (pico 297%), 0.2 GB [ok]  [0 s enfriando; 52 C al empezar, 52 C max, 2521 MHz]  quedan ~6 min
+  5/102 03_11 Portmap trozo 4 (12:51:00 UTC): 0.00 GB, 245 flujos (7 de ataque), 0.4 s, ritmo 0.00, CPU 383% (pico 383%), 0.2 GB [ok]  [5 s enfriando; 52 C al empezar, 52 C max, 2160 MHz]  quedan ~6 min
+  6/102 03_11 NetBIOS trozo 0 (13:01:25 UTC): 0.55 GB, 950,701 flujos (950,642 de ataque), 26.3 s, ritmo 0.22, CPU 724% (pico 1300%), 8.8 GB [ok]  [5 s enfriando; 53 C al empezar, 105 C max, 2720 MHz]  quedan ~14 min
+  7/102 03_11 NetBIOS trozo 1 (13:03:25 UTC): 0.55 GB, 925,613 flujos (925,331 de ataque), 25.8 s, ritmo 0.21, CPU 683% (pico 1295%), 8.3 GB [ok]  [5 s enfriando; 58 C al empezar, 105 C max, 2196 MHz]  quedan ~19 min
+  8/102 03_11 NetBIOS trozo 2 (13:05:25 UTC): 0.56 GB, 863,273 flujos (863,010 de ataque), 25.1 s, ritmo 0.21, CPU 631% (pico 1301%), 8.5 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 2464 MHz]  quedan ~23 min
+  9/102 03_11 NetBIOS trozo 3 (13:07:25 UTC): 0.55 GB, 858,706 flujos (858,217 de ataque), 24.1 s, ritmo 0.20, CPU 682% (pico 1298%), 8.2 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2634 MHz]  quedan ~26 min
+  10/102 03_11 NetBIOS trozo 4 (13:09:25 UTC): 0.00 GB, 7,145 flujos (7,126 de ataque), 0.6 s, ritmo 0.32, CPU 325% (pico 325%), 1.1 GB [ok]  [5 s enfriando; 60 C al empezar, 60 C max, 1755 MHz]  quedan ~24 min
+  11/102 03_11 LDAP trozo 0 (13:21:54 UTC): 2.85 GB, 483,816 flujos (483,495 de ataque), 43.8 s, ritmo 0.36, CPU 916% (pico 1299%), 3.5 GB [ok]  [5 s enfriando; 57 C al empezar, 105 C max, 2864 MHz]  quedan ~29 min
+  12/102 03_11 LDAP trozo 1 (13:23:54 UTC): 2.85 GB, 480,372 flujos (479,990 de ataque), 38.5 s, ritmo 0.32, CPU 838% (pico 1298%), 3.3 GB [ok]  [5 s enfriando; 58 C al empezar, 105 C max, 2632 MHz]  quedan ~32 min
+  13/102 03_11 LDAP trozo 2 (13:25:54 UTC): 2.80 GB, 468,343 flujos (468,243 de ataque), 27.2 s, ritmo 0.22, CPU 758% (pico 1295%), 3.5 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2201 MHz]  quedan ~33 min
+  14/102 03_11 LDAP trozo 3 (13:27:54 UTC): 2.79 GB, 454,150 flujos (453,750 de ataque), 44.3 s, ritmo 0.37, CPU 902% (pico 1296%), 3.2 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2672 MHz]  quedan ~36 min
+  15/102 03_11 LDAP trozo 4 (13:29:54 UTC): 0.01 GB, 1,780 flujos (1,779 de ataque), 0.5 s, ritmo 0.21, CPU 300% (pico 300%), 1.1 GB [ok]  [5 s enfriando; 62 C al empezar, 62 C max, 2375 MHz]  quedan ~33 min
+  16/102 03_11 MSSQL trozo 0 (13:34:02 UTC): 1.92 GB, 1,448,517 flujos (1,448,147 de ataque), 60.6 s, ritmo 0.50, CPU 814% (pico 1299%), 10.2 GB [ok]  [5 s enfriando; 58 C al empezar, 105 C max, 2400 MHz]  quedan ~37 min
+  17/102 03_11 MSSQL trozo 1 (13:36:02 UTC): 1.93 GB, 1,406,542 flujos (1,406,241 de ataque), 79.6 s, ritmo 0.66, CPU 937% (pico 1301%), 9.0 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2645 MHz]  quedan ~42 min
+  18/102 03_11 MSSQL trozo 2 (13:38:02 UTC): 1.00 GB, 702,145 flujos (701,875 de ataque), 28.4 s, ritmo 0.23, CPU 771% (pico 1297%), 5.0 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2350 MHz]  quedan ~42 min
+  19/102 03_11 MSSQL trozo 3 (13:40:02 UTC): 1.84 GB, 1,236,636 flujos (1,236,572 de ataque), 44.1 s, ritmo 0.36, CPU 775% (pico 1301%), 9.6 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 2420 MHz]  quedan ~43 min
+  20/102 03_11 MSSQL trozo 4 (13:42:02 UTC): 0.87 GB, 621,225 flujos (621,059 de ataque), 19.6 s, ritmo 0.34, CPU 729% (pico 1299%), 5.5 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2266 MHz]  quedan ~42 min
+  21/102 03_11 UDP trozo 0 (13:52:40 UTC): 0.45 GB, 276,751 flujos (276,483 de ataque), 10.1 s, ritmo 0.08, CPU 477% (pico 1066%), 3.2 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 2408 MHz]  quedan ~41 min
+  22/102 03_11 UDP trozo 1 (13:54:40 UTC): 1.65 GB, 1,029,465 flujos (1,029,280 de ataque), 55.5 s, ritmo 0.46, CPU 824% (pico 1300%), 7.9 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2427 MHz]  quedan ~42 min
+  23/102 03_11 UDP trozo 2 (13:56:40 UTC): 1.58 GB, 1,011,706 flujos (1,011,532 de ataque), 40.2 s, ritmo 0.33, CPU 726% (pico 1300%), 9.1 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2083 MHz]  quedan ~43 min
+  24/102 03_11 UDP trozo 3 (13:58:40 UTC): 1.50 GB, 951,001 flujos (950,699 de ataque), 37.7 s, ritmo 0.31, CPU 655% (pico 1295%), 8.8 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 2512 MHz]  quedan ~43 min
+  25/102 03_11 UDP trozo 4 (14:00:40 UTC): 0.95 GB, 575,667 flujos (575,498 de ataque), 27.5 s, ritmo 0.23, CPU 769% (pico 1297%), 5.5 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2479 MHz]  quedan ~42 min
+  26/102 03_11 UDPLag trozo 0 (14:14:00 UTC): 0.00 GB, 448 flujos (171 de ataque), 0.4 s, ritmo 0.00, CPU 365% (pico 365%), 1.6 GB [ok]  [5 s enfriando; 60 C al empezar, 60 C max, 2267 MHz]  quedan ~41 min
+  27/102 03_11 UDPLag trozo 1 (14:16:00 UTC): 0.00 GB, 423 flujos (261 de ataque), 0.5 s, ritmo 0.00, CPU 279% (pico 279%), 1.6 GB [ok]  [0 s enfriando; 60 C al empezar, 60 C max, 1825 MHz]  quedan ~39 min
+  28/102 03_11 UDPLag trozo 2 (14:18:00 UTC): 0.00 GB, 657 flujos (363 de ataque), 0.5 s, ritmo 0.00, CPU 274% (pico 274%), 1.6 GB [ok]  [5 s enfriando; 60 C al empezar, 60 C max, 1410 MHz]  quedan ~37 min
+  29/102 03_11 UDPLag trozo 3 (14:20:00 UTC): 0.00 GB, 626 flujos (352 de ataque), 0.5 s, ritmo 0.00, CPU 298% (pico 298%), 1.6 GB [ok]  [5 s enfriando; 59 C al empezar, 59 C max, 1929 MHz]  quedan ~35 min
+  30/102 03_11 UDPLag trozo 4 (14:22:00 UTC): 0.00 GB, 586 flujos (320 de ataque), 0.6 s, ritmo 0.00, CPU 253% (pico 253%), 1.6 GB [ok]  [0 s enfriando; 58 C al empezar, 58 C max, 400 MHz]  quedan ~34 min
+  31/102 03_11 UDPLag trozo 5 (14:24:00 UTC): 0.01 GB, 464 flujos (99 de ataque), 0.5 s, ritmo 0.00, CPU 305% (pico 305%), 1.6 GB [ok]  [5 s enfriando; 57 C al empezar, 57 C max, 1323 MHz]  quedan ~33 min
+  32/102 03_11 Syn trozo 0 (14:29:17 UTC): 0.33 GB, 1,245,152 flujos (1,244,873 de ataque), 43.3 s, ritmo 0.36, CPU 417% (pico 1301%), 10.1 GB [ok]  [5 s enfriando; 54 C al empezar, 105 C max, 2060 MHz]  quedan ~33 min
+  33/102 03_11 Syn trozo 1 (14:31:17 UTC): 0.34 GB, 1,290,517 flujos (1,290,305 de ataque), 49.9 s, ritmo 0.41, CPU 458% (pico 1301%), 10.2 GB [ok]  [5 s enfriando; 56 C al empezar, 105 C max, 1945 MHz]  quedan ~34 min
+  34/102 03_11 Syn trozo 2 (14:33:17 UTC): 0.34 GB, 1,288,398 flujos (1,288,280 de ataque), 49.4 s, ritmo 0.41, CPU 485% (pico 1301%), 10.5 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2114 MHz]  quedan ~34 min
+  35/102 03_11 Syn trozo 3 (14:35:17 UTC): 0.32 GB, 1,218,934 flujos (1,218,652 de ataque), 43.2 s, ritmo 0.36, CPU 415% (pico 1299%), 10.3 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2095 MHz]  quedan ~34 min
+  36/102 03_11 Syn trozo 4 (14:37:17 UTC): 0.00 GB, 10,597 flujos (10,597 de ataque), 0.8 s, ritmo 0.46, CPU 357% (pico 357%), 1.6 GB [ok]  [5 s enfriando; 60 C al empezar, 60 C max, 2423 MHz]  quedan ~33 min
+  37/102 01_12 DrDoS_NTP trozo 0 (14:36:05 UTC): 9.66 GB, 289,042 flujos (288,828 de ataque), 299.5 s, ritmo 2.49, CPU 998% (pico 1300%), 7.2 GB [ok]  [5 s enfriando; 57 C al empezar, 105 C max, 2847 MHz]  quedan ~41 min
+  38/102 01_12 DrDoS_NTP trozo 1 (14:38:05 UTC): 8.65 GB, 266,348 flujos (266,164 de ataque), 239.3 s, ritmo 1.99, CPU 1014% (pico 1298%), 6.7 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2797 MHz]  quedan ~46 min
+  39/102 01_12 DrDoS_NTP trozo 2 (14:40:05 UTC): 8.83 GB, 291,812 flujos (291,624 de ataque), 254.1 s, ritmo 2.12, CPU 1004% (pico 1299%), 7.0 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2837 MHz]  quedan ~52 min
+  40/102 01_12 DrDoS_NTP trozo 3 (14:42:05 UTC): 9.87 GB, 327,690 flujos (327,643 de ataque), 310.2 s, ritmo 2.58, CPU 1032% (pico 1301%), 7.7 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2837 MHz]  quedan ~58 min
+  41/102 01_12 DrDoS_NTP trozo 4 (14:44:05 UTC): 0.53 GB, 10,346 flujos (10,255 de ataque), 4.6 s, ritmo 0.05, CPU 430% (pico 843%), 1.6 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 1415 MHz]  quedan ~56 min
+  42/102 01_12 DrDoS_DNS trozo 0 (15:06:04 UTC): 7.35 GB, 995,110 flujos (994,967 de ataque), 73.5 s, ritmo 0.61, CPU 769% (pico 1301%), 7.2 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2581 MHz]  quedan ~56 min
+  43/102 01_12 DrDoS_DNS trozo 1 (15:08:04 UTC): 7.30 GB, 965,898 flujos (965,836 de ataque), 67.9 s, ritmo 0.56, CPU 771% (pico 1302%), 6.9 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2635 MHz]  quedan ~55 min
+  44/102 01_12 DrDoS_DNS trozo 2 (15:10:04 UTC): 7.49 GB, 933,132 flujos (933,055 de ataque), 216.9 s, ritmo 1.80, CPU 1099% (pico 1301%), 6.1 GB [ok]  [0 s enfriando; 64 C al empezar, 105 C max, 2776 MHz]  quedan ~58 min
+  45/102 01_12 DrDoS_DNS trozo 3 (15:12:04 UTC): 7.29 GB, 908,764 flujos (908,644 de ataque), 218.9 s, ritmo 1.82, CPU 1090% (pico 1302%), 5.8 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 2977 MHz]  quedan ~61 min
+  46/102 01_12 DrDoS_DNS trozo 4 (15:14:04 UTC): 6.98 GB, 868,333 flujos (868,182 de ataque), 73.0 s, ritmo 0.60, CPU 790% (pico 1301%), 6.6 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 2347 MHz]  quedan ~60 min
+  47/102 01_12 DrDoS_DNS trozo 5 (15:16:04 UTC): 0.05 GB, 6,949 flujos (6,948 de ataque), 1.6 s, ritmo 1.29, CPU 330% (pico 377%), 1.6 GB [ok]  [5 s enfriando; 64 C al empezar, 82 C max, 2627 MHz]  quedan ~58 min
+  48/102 01_12 DrDoS_LDAP trozo 0 (15:22:39 UTC): 2.65 GB, 451,085 flujos (450,979 de ataque), 39.1 s, ritmo 0.32, CPU 871% (pico 1300%), 3.2 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2645 MHz]  quedan ~56 min
+  49/102 01_12 DrDoS_LDAP trozo 1 (15:24:39 UTC): 2.69 GB, 457,587 flujos (457,278 de ataque), 42.8 s, ritmo 0.35, CPU 931% (pico 1301%), 3.2 GB [ok]  [5 s enfriando; 63 C al empezar, 105 C max, 3022 MHz]  quedan ~55 min
+  50/102 01_12 DrDoS_LDAP trozo 2 (15:26:39 UTC): 2.60 GB, 438,972 flujos (438,906 de ataque), 41.6 s, ritmo 0.34, CPU 924% (pico 1299%), 3.2 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2339 MHz]  quedan ~54 min
+  51/102 01_12 DrDoS_LDAP trozo 3 (15:28:39 UTC): 2.54 GB, 426,323 flujos (426,007 de ataque), 39.5 s, ritmo 0.33, CPU 887% (pico 1296%), 3.1 GB [ok]  [5 s enfriando; 70 C al empezar, 105 C max, 2348 MHz]  quedan ~53 min
+  52/102 01_12 DrDoS_LDAP trozo 4 (15:30:39 UTC): 2.44 GB, 407,906 flujos (407,830 de ataque), 38.7 s, ritmo 0.32, CPU 938% (pico 1299%), 2.9 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2757 MHz]  quedan ~51 min
+  53/102 01_12 DrDoS_LDAP trozo 5 (15:32:39 UTC): 0.02 GB, 3,328 flujos (3,327 de ataque), 0.5 s, ritmo 0.11, CPU 337% (pico 337%), 1.6 GB [ok]  [5 s enfriando; 64 C al empezar, 64 C max, 1854 MHz]  quedan ~49 min
+  54/102 01_12 DrDoS_MSSQL trozo 0 (15:37:15 UTC): 1.27 GB, 935,486 flujos (935,243 de ataque), 41.0 s, ritmo 0.34, CPU 882% (pico 1301%), 6.3 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2908 MHz]  quedan ~48 min
+  55/102 01_12 DrDoS_MSSQL trozo 1 (15:39:15 UTC): 1.15 GB, 831,475 flujos (831,432 de ataque), 36.7 s, ritmo 0.30, CPU 880% (pico 1298%), 6.2 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2935 MHz]  quedan ~47 min
+  56/102 01_12 DrDoS_MSSQL trozo 2 (15:41:15 UTC): 1.23 GB, 823,058 flujos (822,880 de ataque), 27.1 s, ritmo 0.22, CPU 679% (pico 1298%), 7.0 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2616 MHz]  quedan ~46 min
+  57/102 01_12 DrDoS_MSSQL trozo 3 (15:43:15 UTC): 1.23 GB, 831,194 flujos (830,990 de ataque), 41.5 s, ritmo 0.34, CPU 859% (pico 1298%), 6.3 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2758 MHz]  quedan ~45 min
+  58/102 01_12 DrDoS_MSSQL trozo 4 (15:45:15 UTC): 1.23 GB, 829,050 flujos (828,658 de ataque), 31.6 s, ritmo 0.26, CPU 811% (pico 1300%), 5.8 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2676 MHz]  quedan ~43 min
+  59/102 01_12 DrDoS_MSSQL trozo 5 (15:47:15 UTC): 0.01 GB, 5,374 flujos (5,303 de ataque), 0.6 s, ritmo 0.01, CPU 312% (pico 312%), 1.6 GB [ok]  [5 s enfriando; 62 C al empezar, 62 C max, 2673 MHz]  quedan ~42 min
+  60/102 01_12 DrDoS_NetBIOS trozo 0 (15:50:44 UTC): 0.49 GB, 846,578 flujos (846,387 de ataque), 22.6 s, ritmo 0.18, CPU 778% (pico 1300%), 8.2 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2942 MHz]  quedan ~40 min
+  61/102 01_12 DrDoS_NetBIOS trozo 1 (15:52:44 UTC): 0.47 GB, 795,707 flujos (795,437 de ataque), 22.0 s, ritmo 0.18, CPU 684% (pico 1298%), 8.1 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2637 MHz]  quedan ~39 min
+  62/102 01_12 DrDoS_NetBIOS trozo 2 (15:54:44 UTC): 0.46 GB, 729,724 flujos (729,632 de ataque), 20.8 s, ritmo 0.17, CPU 657% (pico 1300%), 7.1 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2057 MHz]  quedan ~38 min
+  63/102 01_12 DrDoS_NetBIOS trozo 3 (15:56:44 UTC): 0.52 GB, 807,857 flujos (807,694 de ataque), 23.2 s, ritmo 0.19, CPU 666% (pico 1300%), 8.0 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2276 MHz]  quedan ~37 min
+  64/102 01_12 DrDoS_NetBIOS trozo 4 (15:58:44 UTC): 0.52 GB, 816,275 flujos (816,128 de ataque), 22.7 s, ritmo 0.19, CPU 656% (pico 1299%), 8.0 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2359 MHz]  quedan ~35 min
+  65/102 01_12 DrDoS_NetBIOS trozo 5 (16:00:44 UTC): 0.00 GB, 7,228 flujos (7,227 de ataque), 1.2 s, ritmo 0.42, CPU 256% (pico 263%), 1.6 GB [ok]  [0 s enfriando; 64 C al empezar, 64 C max, 400 MHz]  quedan ~34 min
+  66/102 01_12 DrDoS_SNMP trozo 0 (16:13:16 UTC): 3.48 GB, 1,003,530 flujos (1,003,277 de ataque), 41.4 s, ritmo 0.34, CPU 634% (pico 1295%), 7.0 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2452 MHz]  quedan ~33 min
+  67/102 01_12 DrDoS_SNMP trozo 1 (16:15:16 UTC): 3.34 GB, 937,753 flujos (937,680 de ataque), 39.8 s, ritmo 0.33, CPU 656% (pico 1300%), 6.3 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2428 MHz]  quedan ~32 min
+  68/102 01_12 DrDoS_SNMP trozo 2 (16:17:16 UTC): 3.36 GB, 881,100 flujos (881,055 de ataque), 40.0 s, ritmo 0.33, CPU 658% (pico 1296%), 6.3 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2678 MHz]  quedan ~31 min
+  69/102 01_12 DrDoS_SNMP trozo 3 (16:19:16 UTC): 3.32 GB, 869,555 flujos (869,528 de ataque), 39.2 s, ritmo 0.32, CPU 680% (pico 1298%), 6.3 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2715 MHz]  quedan ~30 min
+  70/102 01_12 DrDoS_SNMP trozo 4 (16:21:16 UTC): 3.43 GB, 897,909 flujos (897,783 de ataque), 39.9 s, ritmo 0.33, CPU 661% (pico 1297%), 6.5 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2476 MHz]  quedan ~29 min
+  71/102 01_12 DrDoS_SNMP trozo 5 (16:23:16 UTC): 0.04 GB, 10,474 flujos (10,460 de ataque), 0.8 s, ritmo 0.11, CPU 318% (pico 318%), 1.6 GB [ok]  [5 s enfriando; 61 C al empezar, 61 C max, 1255 MHz]  quedan ~28 min
+  72/102 01_12 DrDoS_SSDP trozo 0 (16:26:51 UTC): 1.10 GB, 691,683 flujos (691,554 de ataque), 32.0 s, ritmo 0.26, CPU 776% (pico 1297%), 5.9 GB [ok]  [5 s enfriando; 58 C al empezar, 105 C max, 2246 MHz]  quedan ~27 min
+  73/102 01_12 DrDoS_SSDP trozo 1 (16:28:51 UTC): 0.58 GB, 361,407 flujos (361,375 de ataque), 15.4 s, ritmo 0.13, CPU 582% (pico 1278%), 3.8 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2677 MHz]  quedan ~26 min
+  74/102 01_12 DrDoS_SSDP trozo 2 (16:30:51 UTC): 0.58 GB, 363,218 flujos (363,035 de ataque), 15.0 s, ritmo 0.12, CPU 587% (pico 1244%), 3.8 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2210 MHz]  quedan ~25 min
+  75/102 01_12 DrDoS_SSDP trozo 3 (16:32:51 UTC): 0.64 GB, 400,335 flujos (400,258 de ataque), 16.9 s, ritmo 0.14, CPU 571% (pico 1284%), 4.2 GB [ok]  [0 s enfriando; 60 C al empezar, 105 C max, 2134 MHz]  quedan ~24 min
+  76/102 01_12 DrDoS_SSDP trozo 4 (16:34:51 UTC): 1.11 GB, 706,182 flujos (706,139 de ataque), 33.2 s, ritmo 0.27, CPU 714% (pico 1295%), 5.7 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2583 MHz]  quedan ~23 min
+  77/102 01_12 DrDoS_SSDP trozo 5 (16:36:51 UTC): 0.16 GB, 108,028 flujos (108,017 de ataque), 3.6 s, ritmo 0.11, CPU 318% (pico 607%), 1.6 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 1586 MHz]  quedan ~22 min
+  78/102 01_12 DrDoS_UDP trozo 0 (16:54:46 UTC): 0.88 GB, 536,821 flujos (536,723 de ataque), 22.9 s, ritmo 0.19, CPU 774% (pico 1296%), 5.3 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2808 MHz]  quedan ~21 min
+  79/102 01_12 DrDoS_UDP trozo 1 (16:56:46 UTC): 0.82 GB, 514,902 flujos (514,864 de ataque), 20.8 s, ritmo 0.17, CPU 622% (pico 1283%), 4.6 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2434 MHz]  quedan ~20 min
+  80/102 01_12 DrDoS_UDP trozo 2 (16:58:46 UTC): 0.88 GB, 563,689 flujos (563,356 de ataque), 22.5 s, ritmo 0.18, CPU 589% (pico 1281%), 5.1 GB [ok]  [5 s enfriando; 59 C al empezar, 105 C max, 2313 MHz]  quedan ~19 min
+  81/102 01_12 DrDoS_UDP trozo 3 (17:00:46 UTC): 1.00 GB, 625,187 flujos (624,908 de ataque), 29.3 s, ritmo 0.24, CPU 773% (pico 1296%), 5.6 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2750 MHz]  quedan ~18 min
+  82/102 01_12 DrDoS_UDP trozo 4 (17:02:46 UTC): 1.29 GB, 813,649 flujos (813,594 de ataque), 39.4 s, ritmo 0.33, CPU 774% (pico 1297%), 6.6 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2380 MHz]  quedan ~17 min
+  83/102 01_12 DrDoS_UDP trozo 5 (17:04:46 UTC): 0.06 GB, 40,355 flujos (40,351 de ataque), 1.3 s, ritmo 0.06, CPU 302% (pico 335%), 1.6 GB [ok]  [5 s enfriando; 60 C al empezar, 100 C max, 2304 MHz]  quedan ~16 min
+  84/102 01_12 UDP-lag trozo 0 (17:10:26 UTC): 0.02 GB, 2,559 flujos (2,157 de ataque), 0.7 s, ritmo 0.00, CPU 344% (pico 344%), 1.6 GB [ok]  [5 s enfriando; 58 C al empezar, 58 C max, 2311 MHz]  quedan ~15 min
+  85/102 01_12 UDP-lag trozo 1 (17:12:26 UTC): 0.02 GB, 2,183 flujos (1,802 de ataque), 0.6 s, ritmo 0.00, CPU 317% (pico 317%), 1.6 GB [ok]  [5 s enfriando; 56 C al empezar, 56 C max, 1759 MHz]  quedan ~14 min
+  86/102 01_12 UDP-lag trozo 2 (17:14:26 UTC): 0.01 GB, 979 flujos (807 de ataque), 0.5 s, ritmo 0.00, CPU 309% (pico 309%), 1.6 GB [ok]  [0 s enfriando; 56 C al empezar, 56 C max, 2211 MHz]  quedan ~13 min
+  87/102 01_12 Syn trozo 0 (17:29:42 UTC): 0.19 GB, 772,103 flujos (771,936 de ataque), 25.1 s, ritmo 0.21, CPU 571% (pico 1301%), 8.4 GB [ok]  [5 s enfriando; 54 C al empezar, 105 C max, 2468 MHz]  quedan ~12 min
+  88/102 01_12 Syn trozo 1 (17:31:42 UTC): 0.20 GB, 848,011 flujos (847,814 de ataque), 30.4 s, ritmo 0.25, CPU 549% (pico 1298%), 8.7 GB [ok]  [5 s enfriando; 56 C al empezar, 105 C max, 2267 MHz]  quedan ~11 min
+  89/102 01_12 Syn trozo 2 (17:33:42 UTC): 0.11 GB, 478,216 flujos (478,094 de ataque), 13.3 s, ritmo 0.21, CPU 397% (pico 1273%), 4.5 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 3050 MHz]  quedan ~10 min
+  90/102 01_12 TFTP trozo 0 (17:39:15 UTC): 2.51 GB, 320,290 flujos (320,096 de ataque), 27.5 s, ritmo 0.23, CPU 571% (pico 1299%), 4.2 GB [ok]  [5 s enfriando; 60 C al empezar, 105 C max, 2644 MHz]  quedan ~10 min
+  91/102 01_12 TFTP trozo 1 (17:41:15 UTC): 3.96 GB, 546,253 flujos (545,942 de ataque), 134.5 s, ritmo 1.12, CPU 1015% (pico 1299%), 5.9 GB [ok]  [5 s enfriando; 58 C al empezar, 105 C max, 2931 MHz]  quedan ~9 min
+  92/102 01_12 TFTP trozo 2 (17:43:15 UTC): 4.93 GB, 692,480 flujos (692,057 de ataque), 191.4 s, ritmo 1.59, CPU 1067% (pico 1299%), 7.0 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2859 MHz]  quedan ~8 min
+  93/102 01_12 TFTP trozo 3 (17:45:15 UTC): 5.57 GB, 776,759 flujos (776,643 de ataque), 246.3 s, ritmo 2.05, CPU 1058% (pico 1300%), 7.5 GB [ok]  [5 s enfriando; 63 C al empezar, 105 C max, 2941 MHz]  quedan ~8 min
+  94/102 01_12 TFTP trozo 4 (17:47:15 UTC): 5.77 GB, 804,312 flujos (803,926 de ataque), 253.8 s, ritmo 2.11, CPU 1093% (pico 1300%), 7.5 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2744 MHz]  quedan ~7 min
+  95/102 01_12 TFTP trozo 5 (17:49:15 UTC): 4.77 GB, 689,973 flujos (689,768 de ataque), 172.2 s, ritmo 1.43, CPU 1057% (pico 1300%), 7.0 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 2791 MHz]  quedan ~7 min
+  96/102 01_12 TFTP trozo 6 (17:51:15 UTC): 3.89 GB, 563,727 flujos (563,478 de ataque), 124.4 s, ritmo 1.03, CPU 1008% (pico 1298%), 6.2 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2757 MHz]  quedan ~6 min
+  97/102 01_12 TFTP trozo 7 (17:53:15 UTC): 3.00 GB, 431,513 flujos (431,249 de ataque), 81.8 s, ritmo 0.68, CPU 931% (pico 1298%), 4.5 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 2729 MHz]  quedan ~5 min
+  98/102 01_12 TFTP trozo 8 (17:55:15 UTC): 2.25 GB, 325,385 flujos (325,170 de ataque), 49.0 s, ritmo 0.41, CPU 861% (pico 1300%), 3.8 GB [ok]  [5 s enfriando; 64 C al empezar, 105 C max, 2728 MHz]  quedan ~4 min
+  99/102 01_12 TFTP trozo 9 (17:57:15 UTC): 1.65 GB, 235,807 flujos (235,628 de ataque), 18.2 s, ritmo 0.15, CPU 489% (pico 1145%), 3.5 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2465 MHz]  quedan ~3 min
+  100/102 01_12 TFTP trozo 10 (17:59:15 UTC): 0.85 GB, 123,012 flujos (122,833 de ataque), 13.1 s, ritmo 0.11, CPU 700% (pico 1187%), 1.9 GB [ok]  [5 s enfriando; 62 C al empezar, 105 C max, 2234 MHz]  quedan ~2 min
+  101/102 01_12 TFTP trozo 11 (18:01:15 UTC): 0.25 GB, 37,054 flujos (36,531 de ataque), 2.7 s, ritmo 0.02, CPU 426% (pico 709%), 1.6 GB [ok]  [5 s enfriando; 61 C al empezar, 105 C max, 2524 MHz]  quedan ~1 min
+  102/102 01_12 TFTP trozo 12 (18:03:15 UTC): 0.03 GB, 5,284 flujos (5,213 de ataque), 0.8 s, ritmo 0.01, CPU 294% (pico 294%), 1.6 GB [ok]  [5 s enfriando; 58 C al empezar, 58 C max, 2187 MHz]  quedan ~0 min
+
+---- Tiempo en los trozos de ataque (ritmo = tiempo de proceso / segundos de captura; > 1 = no da abasto) ----
+  dia        ataque  franja_s  trozos  trozos_ataque  s_ataque    GB  paquetes  flujos  flujos_ataque  t_proceso_s  paq_s_captura  paq_s_proceso  ritmo  ritmo_max_trozo  ritmo_franja  fallos tipo_fallos
+03_11       Portmap       540       5              0       540  0.01     27870    2248           1072          0.8             52          32788  0.002            0.002         0.002       0            
+03_11       NetBIOS       481       5              5       481  2.22   7737032 3605438        3604326        100.3          16085          77116  0.209            0.217         0.209       0            
+03_11          LDAP       481       5              5       481 11.30   8752348 1888461        1887257        152.7          18196          57332  0.317            0.366         0.317       0            
+03_11         MSSQL       537       5              5       537  7.56  11959642 5415065        5413894        230.6          22271          51856  0.429            0.661         0.429       0            
+03_11           UDP       597       5              5       597  6.13  14545572 3844590        3843492        169.4          24364          85880  0.284            0.460         0.284       0            
+03_11        UDPLag       660       6              0       660  0.01     32924    3204           1566          1.2             50          26552  0.002            0.004         0.002       0            
+03_11           Syn       481       5              5       481  1.32  15807476 5053598        5052707        185.0          32864          85455  0.385            0.413         0.385       0            
+01_12     DrDoS_NTP       572       5              5       572 37.55  75828613 1185238        1184514       1106.0         132568          68563  1.934            2.582         1.934       0            
+01_12     DrDoS_DNS       601       6              6       601 36.47  28320381 4678186        4677632        649.7          47122          43591  1.081            1.821         1.081       0            
+01_12    DrDoS_LDAP       602       6              6       602 12.95   9992930 2185201        2184327        200.4          16600          49872  0.333            0.354         0.333       0            
+01_12   DrDoS_MSSQL       644       6              6       644  6.13   9472222 4255637        4254506        176.6          14708          53640  0.274            0.343         0.274       0            
+01_12 DrDoS_NetBIOS       602       6              6       602  2.46   8583745 4003369        4002505        110.6          14259          77646  0.184            0.191         0.184       0            
+01_12    DrDoS_SNMP       604       6              6       604 16.97  17684688 4600321        4599783        199.2          29279          88783  0.330            0.343         0.330       0            
+01_12    DrDoS_SSDP       629       6              6       629  4.17   9853156 2630853        2630378        114.2          15665          86318  0.181            0.274         0.181       0            
+01_12     DrDoS_UDP       615       6              6       615  4.94  11714798 3094603        3093796        134.3          19048          87235  0.218            0.326         0.218       0            
+01_12       UDP-lag       305       3              3       305  0.04     44737    5721           4766          0.9            147          51422  0.003            0.003         0.003       0            
+01_12           Syn       302       3              3       302  0.50   6328482 2098330        2097844         67.8          20955          93368  0.224            0.250         0.224       0            
+01_12          TFTP      1483      13             13      1483 39.43  68728145 5551849        5548534       1311.6          46344          52401  0.884            2.112         0.884       0            
+
+---- Memoria y CPU en los trozos de ataque (100 % = un nucleo entero; CPU_maquina_% = sobre los 16 nucleos) ----
+  dia        ataque  RAM_max_GB  flujos_max_trozo  KB_por_flujo  CPU_media_%  CPU_pico_%  CPU_maquina_%
+03_11       Portmap        0.18               615          96.3          312         383           19.5
+03_11       NetBIOS        8.85            950701           9.2          678        1301           42.4
+03_11          LDAP        3.52            483816           7.0          863        1299           53.9
+03_11         MSSQL       10.17           1448517           7.0          836        1301           52.3
+03_11           UDP        9.11           1029465           7.6          734        1300           45.9
+03_11        UDPLag        1.62               657        2327.6          292         365           18.2
+03_11           Syn       10.50           1290517           7.8          445        1301           27.8
+01_12     DrDoS_NTP        7.69            327690          23.2         1010        1301           63.1
+01_12     DrDoS_DNS        7.15            995110           7.1          988        1302           61.8
+01_12    DrDoS_LDAP        3.25            457587           6.8          909        1301           56.8
+01_12   DrDoS_MSSQL        7.04            935486           6.6          831        1301           51.9
+01_12 DrDoS_NetBIOS        8.16            846578           9.5          684        1300           42.7
+01_12    DrDoS_SNMP        7.05           1003530           6.9          656        1300           41.0
+01_12    DrDoS_SSDP        5.86            706182           8.0          664        1297           41.5
+01_12     DrDoS_UDP        6.61            813649           8.0          716        1297           44.7
+01_12       UDP-lag        1.62              2559         597.6          323         344           20.2
+01_12           Syn        8.74            848011          10.2          528        1301           33.0
+01_12          TFTP        7.47            804312           9.2         1018        1300           63.6
+
+(paq_s_captura = paquetes por segundo que trae la captura; paq_s_proceso = los que procesa CICFlowMeter; ritmo = el primero / el segundo. Trozo de ataque = la mayoria de sus paquetes son del atacante; si tiene trozos que fallan, las medidas son de los que salieron bien (mira trozos.csv). Tiempos y ritmos sin el arranque de Java (0.32 s); la CPU es tiempo de CPU / tiempo de reloj, con arranque. La memoria es lo que coge Java con -Xmx16g: con menos puede apanarse con menos. KB_por_flujo = (memoria del trozo con mas flujos - 0.09 GB del arranque) / sus flujos.)
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/consumo_cfm/ (trozos.csv, consumo_cfm.csv, consumo_cfm.txt)

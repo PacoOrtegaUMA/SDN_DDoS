@@ -1,0 +1,60 @@
+
+paso5b_escalado_cfm.py v1.1  (2026-12-21 22:59)
+DIA=03_11  ATAQUES=['NetBIOS', 'LDAP', 'MSSQL', 'UDP', 'Syn']  MULTIPLICADORES=[0.25, 0.5, 1, 2, 4]  TROZO_S=120  JAVA_MEM=16g  MAX_S=900  SALTA_SI_FALLA=True  QUITA_DUPLICADOS=True  DUP_S=0.001
+0 medidas ya hechas en una ejecucion anterior: se saltan; quedan 25
+Arranque de CICFlowMeter (1 paquete, mediana de 3): 0.32 s, 1.06 s de CPU, 0.09 GB  (se resta al tiempo de cada trozo)
+Temperatura de la CPU al lanzar: 72 C; antes de cada trozo se espera a bajar de 77 C
+  1/25 NetBIOS x0.25: 234,970 paquetes en 120 s (1,958 paq/s), 0.07 GB (235,465 duplicados quitados); 2.5 s, ritmo 0.02, CPU 707%, 1.4 GB [ok], 159 flujos  [0 s enfriando]  quedan ~1 min
+  2/25 LDAP x0.25: 273,109 paquetes en 120 s (2,276 paq/s), 0.35 GB (273,087 duplicados quitados); 2.8 s, ritmo 0.02, CPU 677%, 1.0 GB [ok], 277 flujos  [5 s enfriando]  quedan ~2 min
+  3/25 MSSQL x0.25: 383,412 paquetes en 120 s (3,195 paq/s), 0.24 GB (381,679 duplicados quitados); 4.0 s, ritmo 0.03, CPU 763%, 2.7 GB [ok], 1,744 flujos  [5 s enfriando]  quedan ~3 min
+  4/25 UDP x0.25: 24,458 paquetes en 120 s (204 paq/s), 0.01 GB (24,836 duplicados quitados); 0.6 s, ritmo 0.00, CPU 372%, 0.3 GB [ok], 6,404 flujos  [0 s enfriando]  quedan ~2 min
+  5/25 Syn x0.25: 471,649 paquetes en 120 s (3,930 paq/s), 0.04 GB (471,846 duplicados quitados); 5.5 s, ritmo 0.04, CPU 305%, 2.7 GB [ok], 145,682 flujos  [5 s enfriando]  quedan ~2 min
+  6/25 NetBIOS x0.5: 477,834 paquetes en 120 s (3,982 paq/s), 0.14 GB (478,586 duplicados quitados); 4.6 s, ritmo 0.04, CPU 764%, 3.1 GB [ok], 274 flujos  [5 s enfriando]  quedan ~2 min
+  7/25 LDAP x0.5: 550,191 paquetes en 120 s (4,585 paq/s), 0.71 GB (550,141 duplicados quitados); 7.2 s, ritmo 0.06, CPU 846%, 1.6 GB [ok], 509 flujos  [5 s enfriando]  quedan ~3 min
+  8/25 MSSQL x0.5: 757,152 paquetes en 120 s (6,310 paq/s), 0.48 GB (755,400 duplicados quitados); 9.6 s, ritmo 0.08, CPU 845%, 5.1 GB [ok], 9,409 flujos  [10 s enfriando]  quedan ~3 min
+  9/25 UDP x0.5: 28,880 paquetes en 120 s (241 paq/s), 0.01 GB (29,085 duplicados quitados); 0.6 s, ritmo 0.00, CPU 339%, 0.3 GB [ok], 7,188 flujos  [5 s enfriando]  quedan ~3 min
+  10/25 Syn x0.5: 1,042,816 paquetes en 120 s (8,690 paq/s), 0.08 GB (1,042,986 duplicados quitados); 12.2 s, ritmo 0.10, CPU 358%, 4.5 GB [ok], 310,983 flujos  [5 s enfriando]  quedan ~3 min
+  11/25 NetBIOS x1: 963,630 paquetes en 120 s (8,030 paq/s), 0.28 GB (965,099 duplicados quitados); 13.2 s, ritmo 0.11, CPU 954%, 7.0 GB [ok], 10,248 flujos  [5 s enfriando]  quedan ~3 min
+  12/25 LDAP x1: 1,103,691 paquetes en 120 s (9,197 paq/s), 1.43 GB (1,103,573 duplicados quitados); 21.9 s, ritmo 0.18, CPU 1013%, 3.0 GB [ok], 920 flujos  [5 s enfriando]  quedan ~3 min
+  13/25 MSSQL x1: 1,525,698 paquetes en 120 s (12,714 paq/s), 0.96 GB (1,523,723 duplicados quitados); 22.2 s, ritmo 0.18, CPU 877%, 8.7 GB [ok], 16,345 flujos  [0 s enfriando]  quedan ~3 min
+  14/25 UDP x1: 530,099 paquetes en 120 s (4,417 paq/s), 0.22 GB (539,744 duplicados quitados); 5.1 s, ritmo 0.04, CPU 467%, 2.7 GB [ok], 139,620 flujos  [5 s enfriando]  quedan ~3 min
+  15/25 Syn x1: 2,145,432 paquetes en 120 s (17,879 paq/s), 0.16 GB (2,145,459 duplicados quitados); 23.3 s, ritmo 0.19, CPU 340%, 7.4 GB [ok], 623,557 flujos  [5 s enfriando]  quedan ~3 min
+  16/25 NetBIOS x2: 1,928,688 paquetes en 120 s (16,072 paq/s), 0.55 GB (1,931,521 duplicados quitados); 31.3 s, ritmo 0.26, CPU 946%, 10.4 GB [ok], 96,232 flujos  [5 s enfriando]  quedan ~3 min
+  17/25 LDAP x2: 2,206,949 paquetes en 120 s (18,391 paq/s), 2.85 GB (2,206,628 duplicados quitados); 58.9 s, ritmo 0.49, CPU 1046%, 5.3 GB [ok], 64,768 flujos  [5 s enfriando]  quedan ~3 min
+  18/25 MSSQL x2: 3,055,762 paquetes en 120 s (25,465 paq/s), 1.93 GB (3,053,476 duplicados quitados); 901.4 s, ritmo 7.51, CPU 1268%, 15.8 GB [sin memoria (mas de 900 s)]  [5 s enfriando]  quedan ~8 min
+  19/25 UDP x2: 2,481,708 paquetes en 120 s (20,681 paq/s), 1.05 GB (2,510,448 duplicados quitados); 33.4 s, ritmo 0.28, CPU 782%, 10.4 GB [ok], 662,635 flujos  [5 s enfriando]  quedan ~7 min
+  20/25 Syn x2: 4,359,878 paquetes en 120 s (36,332 paq/s), 0.33 GB (4,359,685 duplicados quitados); 50.7 s, ritmo 0.42, CPU 457%, 10.7 GB [ok], 1,245,432 flujos  [5 s enfriando]  quedan ~6 min
+  21/25 NetBIOS x4: 3,859,726 paquetes en 120 s (32,164 paq/s), 1.11 GB (3,863,609 duplicados quitados); 731.5 s, ritmo 6.09, CPU 1260%, 15.9 GB [sin memoria]  [5 s enfriando]  quedan ~7 min
+  22/25 LDAP x4: 4,373,017 paquetes en 120 s (36,442 paq/s), 5.64 GB (4,372,153 duplicados quitados); 189.4 s, ritmo 1.58, CPU 1109%, 9.4 GB [ok], 97,293 flujos  [5 s enfriando]  quedan ~5 min
+  23/25 MSSQL x4: no se lanza, ya falla a x2
+  24/25 UDP x4: 6,109,511 paquetes en 120 s (50,913 paq/s), 2.58 GB (6,178,010 duplicados quitados); 887.2 s, ritmo 7.39, CPU 1261%, 15.8 GB [sin memoria]  [5 s enfriando]  quedan ~2 min
+  25/25 Syn x4: 8,645,153 paquetes en 120 s (72,043 paq/s), 0.66 GB (8,644,713 duplicados quitados); 106.4 s, ritmo 0.88, CPU 485%, 16.0 GB [ok], 2,425,381 flujos  [5 s enfriando]  quedan ~0 min
+
+ ataque  multiplicador   paq_s    flujos  ritmo  CPU_media_%  RAM_GB                                  estado
+NetBIOS           0.25  1958.0     159.0  0.018        707.0    1.45                                      ok
+   LDAP           0.25  2276.0     277.0  0.020        677.0    0.96                                      ok
+  MSSQL           0.25  3195.0    1744.0  0.031        763.0    2.74                                      ok
+    UDP           0.25   204.0    6404.0  0.003        372.0    0.32                                      ok
+    Syn           0.25  3930.0  145682.0  0.043        305.0    2.72                                      ok
+NetBIOS           0.50  3982.0     274.0  0.035        764.0    3.11                                      ok
+   LDAP           0.50  4585.0     509.0  0.057        846.0    1.57                                      ok
+  MSSQL           0.50  6310.0    9409.0  0.077        845.0    5.06                                      ok
+    UDP           0.50   241.0    7188.0  0.003        339.0    0.33                                      ok
+    Syn           0.50  8690.0  310983.0  0.099        358.0    4.51                                      ok
+NetBIOS           1.00  8030.0   10248.0  0.107        954.0    6.95                                      ok
+   LDAP           1.00  9197.0     920.0  0.180       1013.0    2.98                                      ok
+  MSSQL           1.00 12714.0   16345.0  0.183        877.0    8.65                                      ok
+    UDP           1.00  4417.0  139620.0  0.040        467.0    2.66                                      ok
+    Syn           1.00 17879.0  623557.0  0.192        340.0    7.37                                      ok
+NetBIOS           2.00 16072.0   96232.0  0.258        946.0   10.43                                      ok
+   LDAP           2.00 18391.0   64768.0  0.488       1046.0    5.30                                      ok
+  MSSQL           2.00 25465.0       NaN  7.509       1268.0     NaN              sin memoria (mas de 900 s)
+    UDP           2.00 20681.0  662635.0  0.276        782.0   10.42                                      ok
+    Syn           2.00 36332.0 1245432.0  0.419        457.0   10.67                                      ok
+NetBIOS           4.00 32164.0       NaN  6.093       1260.0     NaN                             sin memoria
+   LDAP           4.00 36442.0   97293.0  1.576       1109.0    9.37                                      ok
+  MSSQL           4.00     NaN       NaN    NaN          NaN     NaN sin memoria (no lanzado: ya falla a x2)
+    UDP           4.00 50913.0       NaN  7.391       1261.0     NaN                             sin memoria
+    Syn           4.00 72043.0 2425381.0  0.884        485.0   16.03                                      ok
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/consumo_cfm_escalado/escalado_cfm.csv

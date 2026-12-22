@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Performance of the baseline models (CICFlowMeter features) on the test day, multi-class classification.}
+\label{tab:baseline_multi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Accuracy & Precision & Recall & F1-score & FPR & Time (ms) \\
+\midrule
+RF & \textbf{0.9928} & \textbf{0.9928} & \textbf{0.9928} & \textbf{0.9928} & 0.0028 & 8.59 \\
+XGBoost & 0.9922 & 0.9923 & 0.9923 & 0.9923 & \textbf{0.0023} & \textbf{3.57} \\
+SVM & 0.9702 & 0.9711 & 0.9702 & 0.9701 & 0.0032 & 43.35 \\
+DNN & 0.9734 & 0.9743 & 0.9734 & 0.9734 & 0.0095 & 6.49 \\
+\bottomrule
+\end{tabular}
+\end{table}

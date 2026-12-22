@@ -1,0 +1,10 @@
+# Python packages (the exact versions used in the paper are pinned below when known)
+numpy
+pandas
+matplotlib
+scikit-learn
+xgboost
+tensorflow        # only for the DNN, CNN and GRU models
+psutil            # PoC: medidor.py
+os-ken==3.1.1     # PoC: controller
+# Mininet, Open vSwitch, iperf, tcpreplay and CICFlowMeter V4 are installed separately (see README)

@@ -1,0 +1,596 @@
+pasoB3_evalua_mitigacion.py v1.2  (2026-11-13 12:55)  XS=[0.1, 0.5, 1, 1.5, 2, 3, 5]  TAREAS=['bin', 'multi']  MODELOS=todos  K=5
+
+######## X0.1: 8 modelos; contadores del dia 1: 793,264 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 3, maximo 61 ########
+    bin   rf   : filas F1m=0.8994 FPR=0.0000 | mitigados en <=1/<=5 sondeos 79.3%/80.3% (peor Syn 2.1%), reales 11/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:-], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 61 reglas 5.82 ms
+    bin   xgb  : filas F1m=0.9982 FPR=0.0000 | mitigados en <=1/<=5 sondeos 98.7%/100.0% (peor MSSQL 99.9%), reales 12/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 61 reglas 1.69 ms
+    bin   svm  : filas F1m=0.9991 FPR=0.0000 | mitigados en <=1/<=5 sondeos 99.3%/99.9% (peor MSSQL 99.7%), reales 11/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:- UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 11 (1.3/h) | sondeo de 61 reglas 3.06 ms
+    bin   dnn  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 12/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 54 (6.5/h) | sondeo de 61 reglas 2.65 ms
+    multi rf   : filas F1m=0.9733 FPR=0.0004 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 12/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 171 (20.6/h) | sondeo de 61 reglas 11.84 ms
+    multi xgb  : filas F1m=0.9845 FPR=0.0000 | mitigados en <=1/<=5 sondeos 99.9%/100.0% (peor LDAP 100.0%), reales 12/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 18 (2.2/h) | sondeo de 61 reglas 2.16 ms
+    multi svm  : filas F1m=0.7217 FPR=0.0006 | mitigados en <=1/<=5 sondeos 81.6%/81.7% (peor Syn 2.1%), reales 10/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:- UDP:1 UDP:1 Syn:-], reglas buenas bloqueadas 409 (49.2/h) | sondeo de 61 reglas 17.14 ms
+    multi dnn  : filas F1m=0.9893 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 12/12 [NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1], reglas buenas bloqueadas 24 (2.9/h) | sondeo de 61 reglas 3.01 ms
+
+######## X0.5: 8 modelos; contadores del dia 1: 263,598 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 5, maximo 82 ########
+    bin   rf   : filas F1m=0.9998 FPR=0.0000 | mitigados en <=1/<=5 sondeos 99.8%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 10 (1.2/h) | sondeo de 82 reglas 11.84 ms
+    bin   xgb  : filas F1m=0.9987 FPR=0.0000 | mitigados en <=1/<=5 sondeos 98.2%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 82 reglas 1.78 ms
+    bin   svm  : filas F1m=0.9999 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 11 (1.3/h) | sondeo de 82 reglas 3.11 ms
+    bin   dnn  : filas F1m=0.9997 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 36 (4.3/h) | sondeo de 82 reglas 3.05 ms
+    multi rf   : filas F1m=0.9658 FPR=0.0000 | mitigados en <=1/<=5 sondeos 99.6%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 42 (5.1/h) | sondeo de 82 reglas 11.95 ms
+    multi xgb  : filas F1m=0.9788 FPR=0.0000 | mitigados en <=1/<=5 sondeos 99.8%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 33 (4.0/h) | sondeo de 82 reglas 2.39 ms
+    multi svm  : filas F1m=0.7273 FPR=0.0007 | mitigados en <=1/<=5 sondeos 81.7%/81.8% (peor Syn 2.6%), reales 3/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:-], reglas buenas bloqueadas 132 (15.9/h) | sondeo de 82 reglas 11.30 ms
+    multi dnn  : filas F1m=0.8653 FPR=0.0005 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 68 (8.2/h) | sondeo de 82 reglas 3.02 ms
+
+######## X1: 14 modelos; contadores del dia 1: 179,004 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 6, maximo 99 ########
+    bin   rf   : filas F1m=0.9619 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-], reglas buenas bloqueadas 2 (0.2/h) | sondeo de 99 reglas 11.69 ms
+    bin   xgb  : filas F1m=0.9991 FPR=0.0003 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 14 (1.7/h) | sondeo de 99 reglas 1.83 ms
+    bin   svm  : filas F1m=0.9996 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2], reglas buenas bloqueadas 10 (1.2/h) | sondeo de 99 reglas 2.96 ms
+    bin   dnn  : filas F1m=0.9994 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 31 (3.7/h) | sondeo de 99 reglas 2.84 ms
+    bin   knn  : filas F1m=0.9999 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 11 (1.3/h) | sondeo de 99 reglas 2.55 ms
+    bin   cnn  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 99 reglas 4.89 ms
+    bin   gru  : filas F1m=0.9998 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 99 reglas 3.56 ms
+    multi rf   : filas F1m=0.9616 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 13 (1.6/h) | sondeo de 99 reglas 6.12 ms
+    multi xgb  : filas F1m=0.9747 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 2 (0.2/h) | sondeo de 99 reglas 2.41 ms
+    multi svm  : filas F1m=0.7371 FPR=0.0000 | mitigados en <=1/<=5 sondeos 81.8%/82.0% (peor Syn 3.1%), reales 3/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:-], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 99 reglas 10.54 ms
+    multi dnn  : filas F1m=0.8669 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 5 (0.6/h) | sondeo de 99 reglas 2.61 ms
+    multi knn  : filas F1m=0.9594 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 8 (1.0/h) | sondeo de 99 reglas 9.46 ms
+    multi cnn  : filas F1m=0.8596 FPR=0.0006 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 48 (5.8/h) | sondeo de 99 reglas 2.81 ms
+    multi gru  : filas F1m=0.9794 FPR=0.0010 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 95 (11.4/h) | sondeo de 99 reglas 3.73 ms
+
+######## X1.5: 8 modelos; contadores del dia 1: 178,731 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 9, maximo 115 ########
+    bin   rf   : filas F1m=0.9465 FPR=0.0000 | mitigados en <=1/<=5 sondeos 81.7%/81.7% (peor Syn 1.6%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-], reglas buenas bloqueadas 5 (0.6/h) | sondeo de 115 reglas 6.03 ms
+    bin   xgb  : filas F1m=0.9998 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 14 (1.7/h) | sondeo de 115 reglas 1.88 ms
+    bin   svm  : filas F1m=0.9998 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 12 (1.4/h) | sondeo de 115 reglas 3.02 ms
+    bin   dnn  : filas F1m=0.9995 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 25 (3.0/h) | sondeo de 115 reglas 3.43 ms
+    multi rf   : filas F1m=0.9626 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2], reglas buenas bloqueadas 13 (1.6/h) | sondeo de 115 reglas 5.90 ms
+    multi xgb  : filas F1m=0.9623 FPR=0.0001 | mitigados en <=1/<=5 sondeos 99.7%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 13 (1.6/h) | sondeo de 115 reglas 1.76 ms
+    multi svm  : filas F1m=0.7093 FPR=0.0000 | mitigados en <=1/<=5 sondeos 81.4%/82.0% (peor Syn 3.1%), reales 3/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 115 reglas 9.52 ms
+    multi dnn  : filas F1m=0.8582 FPR=0.0011 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 168 (20.2/h) | sondeo de 115 reglas 3.61 ms
+
+######## X2: 8 modelos; contadores del dia 1: 154,449 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 10, maximo 122 ########
+    bin   rf   : filas F1m=0.9485 FPR=0.0000 | mitigados en <=1/<=5 sondeos 82.9%/82.9% (peor Syn 8.3%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 122 reglas 12.03 ms
+    bin   xgb  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 1 (0.1/h) | sondeo de 122 reglas 1.01 ms
+    bin   svm  : filas F1m=0.9996 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 6 (0.7/h) | sondeo de 122 reglas 3.12 ms
+    bin   dnn  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 5 (0.6/h) | sondeo de 122 reglas 2.72 ms
+    multi rf   : filas F1m=0.9401 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 5 (0.6/h) | sondeo de 122 reglas 5.71 ms
+    multi xgb  : filas F1m=0.9824 FPR=0.0003 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 10 (1.2/h) | sondeo de 122 reglas 1.24 ms
+    multi svm  : filas F1m=0.7270 FPR=0.0000 | mitigados en <=1/<=5 sondeos 81.4%/81.8% (peor Syn 2.1%), reales 3/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 122 reglas 9.34 ms
+    multi dnn  : filas F1m=0.8542 FPR=0.0027 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 241 (29.0/h) | sondeo de 122 reglas 4.53 ms
+
+######## X3: 8 modelos; contadores del dia 1: 141,077 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 14, maximo 126 ########
+    bin   rf   : filas F1m=0.9745 FPR=0.0000 | mitigados en <=1/<=5 sondeos 98.8%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 126 reglas 11.65 ms
+    bin   xgb  : filas F1m=0.9411 FPR=0.0000 | mitigados en <=1/<=5 sondeos 78.5%/80.8% (peor Syn 3.1%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 126 reglas 0.92 ms
+    bin   svm  : filas F1m=0.9988 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 7 (0.8/h) | sondeo de 126 reglas 1.51 ms
+    bin   dnn  : filas F1m=0.9994 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 4 (0.5/h) | sondeo de 126 reglas 3.22 ms
+    multi rf   : filas F1m=0.9081 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 9 (1.1/h) | sondeo de 126 reglas 5.79 ms
+    multi xgb  : filas F1m=0.9809 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 9 (1.1/h) | sondeo de 126 reglas 1.85 ms
+    multi svm  : filas F1m=0.6997 FPR=0.0000 | mitigados en <=1/<=5 sondeos 80.2%/82.0% (peor Syn 3.1%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:3 Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 126 reglas 4.53 ms
+    multi dnn  : filas F1m=0.7496 FPR=0.0020 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 118 (14.2/h) | sondeo de 126 reglas 3.16 ms
+
+######## X5: 8 modelos; contadores del dia 1: 107,221 filas sin AMBIGUO, 8.31 h de captura; reglas vivas por sondeo: mediana 18, maximo 131 ########
+    bin   rf   : filas F1m=0.9473 FPR=0.0000 | mitigados en <=1/<=5 sondeos 81.7%/81.7% (peor Syn 5.0%), reales 4/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 131 reglas 6.23 ms
+    bin   xgb  : filas F1m=0.9777 FPR=0.0001 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 7 (0.8/h) | sondeo de 131 reglas 1.00 ms
+    bin   svm  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 131 reglas 1.57 ms
+    bin   dnn  : filas F1m=1.0000 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 131 reglas 3.06 ms
+    multi rf   : filas F1m=0.9223 FPR=0.0003 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 10 (1.2/h) | sondeo de 131 reglas 6.30 ms
+    multi xgb  : filas F1m=0.9036 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 6 (0.7/h) | sondeo de 131 reglas 1.30 ms
+    multi svm  : filas F1m=0.9386 FPR=0.0000 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 0 (0.0/h) | sondeo de 131 reglas 4.47 ms
+    multi dnn  : filas F1m=0.7123 FPR=0.0002 | mitigados en <=1/<=5 sondeos 100.0%/100.0% (peor LDAP 100.0%), reales 5/5 [NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1], reglas buenas bloqueadas 7 (0.8/h) | sondeo de 131 reglas 3.82 ms
+
+================ bin | rf: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                               
+X0.1   79.3   79.6   80.0   80.2   80.3     Syn 2.1     0.1  11/12      0.001    1.0     8/62057
+X0.5   99.8  100.0  100.0  100.0  100.0  LDAP 100.0     0.5    5/5      0.004    1.2    10/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    4/5      0.001    0.2     2/49720
+X1.5   81.7   81.7   81.7   81.7   81.7     Syn 1.6     0.5    4/5      0.003    0.6     5/44706
+X2     82.9   82.9   82.9   82.9   82.9     Syn 8.3     2.0    4/5      0.000    0.0     0/42721
+X3     98.8  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.000    0.0     0/38527
+X5     81.7   81.7   81.7   81.7   81.7     Syn 5.0     5.0    4/5      0.000    0.0     0/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:- | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:- | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:- | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:- | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:-
+
+================ bin | xgb: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                               
+X0.1   98.7   99.8   99.9  100.0  100.0  MSSQL 99.9     0.1  12/12      0.001    1.0     8/62057
+X0.5   98.2   99.6  100.0  100.0  100.0  LDAP 100.0     0.5    5/5      0.003    1.0     8/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.028    1.7    14/49720
+X1.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.011    1.7    14/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.003    0.1     1/42721
+X3     78.5   79.1   80.2   80.2   80.8     Syn 3.1     2.0    4/5      0.000    0.0     0/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5      0.007    0.8     7/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:- | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ bin | svm: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                               
+X0.1   99.3   99.9   99.9   99.9   99.9  MSSQL 99.7     0.1  11/12      0.002    1.3    11/62057
+X0.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.5    5/5      0.004    1.3    11/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.011    1.2    10/49720
+X1.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.007    1.4    12/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.004    0.7     6/42721
+X3    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.005    0.8     7/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5      0.000    0.0     0/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:- UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ bin | dnn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                               
+X0.1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.1  12/12      0.010    6.5    54/62057
+X0.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.5    5/5      0.016    4.3    36/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.026    3.7    31/49720
+X1.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.017    3.0    25/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.003    0.6     5/42721
+X3    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5      0.004    0.5     4/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5      0.000    0.0     0/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | rf: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                        
+X0.1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.1  12/12     96.0      0.028   20.6   171/62057
+X0.5   99.6   99.9  100.0  100.0  100.0  LDAP 100.0     0.5    5/5     94.8      0.030    5.1    42/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     95.2      0.016    1.6    13/49720
+X1.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     97.1      0.007    1.6    13/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     92.6      0.019    0.6     5/42721
+X3    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     92.4      0.012    1.1     9/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5     93.3      0.017    1.2    10/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:2 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | xgb: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                        
+X0.1   99.9  100.0  100.0  100.0  100.0  LDAP 100.0     0.1  12/12     96.8      0.003    2.2    18/62057
+X0.5   99.8  100.0  100.0  100.0  100.0  LDAP 100.0     0.5    5/5     97.1      0.015    4.0    33/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     96.3      0.001    0.2     2/49720
+X1.5   99.7  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     80.5      0.012    1.6    13/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     97.3      0.027    1.2    10/42721
+X3    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     96.5      0.011    1.1     9/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5     88.5      0.017    0.7     6/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | svm: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                        
+X0.1   81.6   81.7   81.7   81.7   81.7     Syn 2.1     0.1  10/12     79.4      0.079   49.2   409/62057
+X0.5   81.7   81.7   81.7   81.8   81.8     Syn 2.6     0.5    3/5     78.9      0.056   15.9   132/54218
+X1     81.8   82.0   82.0   82.0   82.0     Syn 3.1     1.0    3/5     79.7      0.007    1.0     8/49720
+X1.5   81.4   81.7   81.7   82.0   82.0     Syn 3.1     0.5    3/5     62.5      0.000    0.0     0/44706
+X2     81.4   81.8   81.8   81.8   81.8     Syn 2.1     2.0    3/5     79.1      0.000    0.0     0/42721
+X3     80.2   82.0   82.0   82.0   82.0     Syn 3.1     2.0    4/5     58.1      0.000    0.0     0/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5     96.2      0.000    0.0     0/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:- UDP:1 UDP:1 Syn:- | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:- | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:- | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:- | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:- Syn:- | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:3 Syn:- | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | dnn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+        <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                        
+X0.1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.1  12/12     97.9      0.004    2.9    24/62057
+X0.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     0.5    5/5     79.2      0.062    8.2    68/54218
+X1    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     79.3      0.003    0.6     5/49720
+X1.5  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     78.8      0.123   20.2   168/44706
+X2    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     79.5      0.258   29.0   241/42721
+X3    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     2.0    5/5     78.5      0.136   14.2   118/38527
+X5    100.0  100.0  100.0  100.0  100.0  LDAP 100.0     3.0    5/5     60.6      0.011    0.8     7/16496
+  reales (sondeo en que se mitiga, '-' = no en K): X0.1 NetBIOS:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 LDAP:1 MSSQL:1 MSSQL:1 UDP:1 UDP:1 UDP:1 Syn:1 | X0.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X1.5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X2 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X3 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1 | X5 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ bin | knn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                             
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.012    1.3    11/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ bin | cnn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                             
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.000    0.0     0/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ bin | gru: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales FPR sondeo bloq/h bloq/reglas
+X                                                                                             
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5      0.009    1.0     8/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | knn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                      
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     94.6      0.012    1.0     8/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | cnn: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                      
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     79.3      0.074    5.8    48/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ multi | gru: % de arranques simulados mitigados en <= k sondeos (dia 1) ================
+      <=1    <=2    <=3    <=4    <=5    peor <=5 seg med reales clase ok FPR sondeo bloq/h bloq/reglas
+X                                                                                                      
+X1  100.0  100.0  100.0  100.0  100.0  LDAP 100.0     1.0    5/5     97.9      0.122   11.4    95/49720
+  reales (sondeo en que se mitiga, '-' = no en K): X1 NetBIOS:1 LDAP:1 MSSQL:1 UDP:1 Syn:1
+
+================ Tiempo de clasificacion por sondeo (todas las reglas vivas), CPU: Intel(R) Core(TM) Ultra 7 255H, 16 hilos ================
+  ms por sondeo con la mediana y el maximo de reglas vivas del dia 1, en un hilo, preparacion incluida (mediana de 50; p99 del sondeo maximo); us/fila: todo el dia de golpe con todos los nucleos
+   X tarea modelo  reglas_sondeo_med  ms_sondeo_med  reglas_sondeo_max  ms_sondeo_max  ms_sondeo_max_p99  us_fila    tam_KB
+X0.1   bin     rf                  3          5.757                 61          5.818             10.132    0.877   940.886
+X0.1   bin    xgb                  3          1.656                 61          1.687              1.803    0.245   167.872
+X0.1   bin    svm                  3          2.717                 61          3.061             94.307    5.268    13.409
+X0.1   bin    dnn                  3          3.006                 61          2.647              8.982    2.274   598.848
+X0.1 multi     rf                  3         11.456                 61         11.843             12.398    1.583 22006.542
+X0.1 multi    xgb                  3          1.862                 61          2.164              2.321    1.211   969.744
+X0.1 multi    svm                  3          3.496                 61         17.142             17.385  234.695   625.997
+X0.1 multi    dnn                  3          4.324                 61          3.014              9.245    1.492   601.156
+X0.5   bin     rf                  5         11.318                 82         11.838             12.374    1.050   948.626
+X0.5   bin    xgb                  5          1.681                 82          1.776              2.149    0.524   172.125
+X0.5   bin    svm                  5          2.758                 82          3.113              3.480    3.766     9.852
+X0.5   bin    dnn                  5          4.986                 82          3.055             11.179    4.346   598.848
+X0.5 multi     rf                  5          5.727                 82         11.947             12.480    1.585  6859.229
+X0.5 multi    xgb                  5          1.862                 82          2.393              2.495    0.555   941.607
+X0.5 multi    svm                  5          3.246                 82         11.299             11.634  102.951   303.574
+X0.5 multi    dnn                  5          3.697                 82          3.023              9.201    2.897   604.145
+  X1   bin     rf                  6          5.528                 99         11.685             12.150    1.399   704.550
+  X1   bin    xgb                  6          1.687                 99          1.830              2.283    0.697   212.578
+  X1   bin    svm                  6          2.747                 99          2.961              3.174    2.248     5.594
+  X1   bin    dnn                  6          3.019                 99          2.840              8.340    6.300   598.848
+  X1   bin    knn                  6          1.867                 99          2.554              2.963   20.501  5518.654
+  X1   bin    cnn                  6          3.256                 99          4.887             11.071    3.457   146.479
+  X1   bin    gru                  6          3.377                 99          3.565             12.293    1.783    78.533
+  X1 multi     rf                  6          5.993                 99          6.119              6.438    1.677  5112.821
+  X1 multi    xgb                  6          1.863                 99          2.407              2.805    0.734   912.585
+  X1 multi    svm                  6          3.227                 99         10.540             10.875   66.665   225.879
+  X1 multi    dnn                  6          2.985                 99          2.608             10.237    4.067   604.156
+  X1 multi    knn                  6          9.146                 99          9.463             12.378   11.761  1932.174
+  X1 multi    cnn                  6          2.603                 99          2.805             10.800    4.431   147.087
+  X1 multi    gru                  6          3.881                 99          3.727              4.734    1.634    79.145
+X1.5   bin     rf                  9          5.749                115          6.033             12.096    1.520   750.865
+X1.5   bin    xgb                  9          1.733                115          1.880              2.093    0.711   219.231
+X1.5   bin    svm                  9          2.736                115          3.022              3.234    2.428     6.422
+X1.5   bin    dnn                  9          4.688                115          3.429             10.481    6.916   601.861
+X1.5 multi     rf                  9          5.742                115          5.898             12.398    1.943  4337.354
+X1.5 multi    xgb                  9          1.097                115          1.761              1.887    1.140  1863.133
+X1.5 multi    svm                  9          3.287                115          9.524              9.983   42.289   174.996
+X1.5 multi    dnn                  9          3.111                115          3.611             10.001    3.361   604.162
+  X2   bin     rf                 10          5.972                122         12.026             12.352    1.562   672.271
+  X2   bin    xgb                 10          0.864                122          1.007              1.125    0.535   429.609
+  X2   bin    svm                 10          1.356                122          3.124              3.542    1.504     8.156
+  X2   bin    dnn                 10          3.347                122          2.717             10.854    9.120   601.870
+  X2 multi     rf                 10          5.527                122          5.708              6.155    2.085  4283.272
+  X2 multi    xgb                 10          0.923                122          1.242              1.301    0.702   807.015
+  X2 multi    svm                 10          3.317                122          9.338              9.565   34.430   145.133
+  X2 multi    dnn                 10          3.011                122          4.533             11.410    4.507   601.165
+  X3   bin     rf                 14          5.513                126         11.649             12.144    1.582   571.799
+  X3   bin    xgb                 14          0.827                126          0.924              1.110    0.427   199.366
+  X3   bin    svm                 14          1.357                126          1.508              1.607    1.181     5.730
+  X3   bin    dnn                 14          5.466                126          3.219             10.706    6.380   598.869
+  X3 multi     rf                 14          5.628                126          5.789              6.340    1.945  4084.476
+  X3 multi    xgb                 14          1.139                126          1.847              2.139    1.311  1845.555
+  X3 multi    svm                 14          1.698                126          4.529              4.755   33.530   138.918
+  X3 multi    dnn                 14          3.124                126          3.157             13.674    3.656   601.166
+  X5   bin     rf                 18          5.916                131          6.228              6.645    1.027   550.642
+  X5   bin    xgb                 18          0.857                131          1.002              1.070    0.426   389.649
+  X5   bin    svm                 18          1.364                131          1.566              1.817    1.646     8.074
+  X5   bin    dnn                 18          3.033                131          3.059              9.946    9.049   598.869
+  X5 multi     rf                 18          5.731                131          6.301             12.284    2.403  1249.013
+  X5 multi    xgb                 18          0.944                131          1.297              1.369    1.013   889.083
+  X5 multi    svm                 18          2.969                131          4.470              4.640   12.724    38.061
+  X5 multi    dnn                 18          3.087                131          3.822             11.147    6.448   604.166
+
+================ X0.1 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X0.1.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9004     1.0000*      0.8008      0.8894     0.0000*        5.82
+XGBoost         0.9982     1.0000*      0.9965      0.9982     0.0000*       1.69*
+SVM             0.9991     1.0000*      0.9982      0.9991     0.0000*        3.06
+DNN            1.0000*     1.0000*     1.0000*     1.0000*     0.0000*        2.65
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X0.1 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X0.1.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9828      0.9849      0.9643      0.9733      0.0004       11.84
+XGBoost         0.9897     0.9879*      0.9814      0.9845     0.0000*       2.16*
+SVM             0.8956      0.9338      0.7325      0.7217      0.0006       17.14
+DNN            0.9927*      0.9856     0.9934*     0.9893*     0.0000*        3.01
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X0.5 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X0.5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9999     1.0000*      0.9994      0.9997     0.0000*       11.84
+XGBoost         0.9992     1.0000*      0.9955      0.9978     0.0000*       1.78*
+SVM            1.0000*      0.9998     1.0000*     0.9999*     0.0000*        3.11
+DNN             0.9998      0.9990     1.0000*      0.9995      0.0002        3.05
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X0.5 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X0.5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9922      0.9682      0.9635      0.9658     0.0000*       11.95
+XGBoost        0.9951*     0.9763*     0.9814*     0.9788*     0.0000*       2.39*
+SVM             0.9619      0.8509      0.7269      0.7273      0.0007       11.30
+DNN             0.9637      0.8774      0.9080      0.8653      0.0005        3.02
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X1 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X1.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9878     1.0000*      0.8700      0.9305     0.0000*       11.69
+XGBoost         0.9997      0.9969     1.0000*      0.9985      0.0003       1.83*
+SVM            0.9999*      0.9988      0.9996     0.9992*      0.0001        2.96
+DNN             0.9998      0.9977     1.0000*      0.9988      0.0002        2.84
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X1 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X1.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9954      0.9742      0.9525      0.9616      0.0001        6.12
+XGBoost        0.9969*      0.9790     0.9708*     0.9747*     0.0000*       2.41*
+SVM             0.9804     0.9835*      0.7271      0.7371     0.0000*       10.54
+DNN             0.9803      0.8795      0.9080      0.8669     0.0000*        2.61
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X1.5 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X1.5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9881      0.9993      0.8176      0.8993     0.0000*        6.03
+XGBoost        1.0000*     0.9994*     1.0000*     0.9997*     0.0000*       1.88*
+SVM            1.0000*     0.9994*     1.0000*     0.9997*     0.0000*        3.02
+DNN             0.9999      0.9983     1.0000*      0.9991      0.0001        3.43
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X1.5 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X1.5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF             0.9970*     0.9810*      0.9501     0.9626*     0.0000*        5.90
+XGBoost         0.9965      0.9543     0.9741*      0.9623      0.0001       1.76*
+SVM             0.9838      0.9445      0.7089      0.7093     0.0000*        9.52
+DNN             0.9851      0.8679      0.9050      0.8582      0.0011        3.61
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X2 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X2.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9911     1.0000*      0.8209      0.9016     0.0000*       12.03
+XGBoost        1.0000*     1.0000*     1.0000*     1.0000*     0.0000*       1.01*
+SVM             0.9999      0.9985     1.0000*      0.9992      0.0001        3.12
+DNN            1.0000*     1.0000*     1.0000*     1.0000*     0.0000*        2.72
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X2 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X2.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9964      0.9676      0.9267      0.9401      0.0002        5.71
+XGBoost        0.9987*      0.9749     0.9907*     0.9824*      0.0003       1.24*
+SVM             0.9890     0.9758*      0.7173      0.7270     0.0000*        9.34
+DNN             0.9871      0.8457      0.9071      0.8542      0.0027        4.53
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X3 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X3.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9968     1.0000*      0.9061      0.9507     0.0000*       11.65
+XGBoost         0.9931     1.0000*      0.7950      0.8858     0.0000*       0.92*
+SVM             0.9998      0.9954     1.0000*      0.9977      0.0002        1.51
+DNN            0.9999*      0.9977     1.0000*     0.9989*      0.0001        3.22
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X3 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X3.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9964      0.9548      0.8926      0.9081      0.0002        5.79
+XGBoost        0.9991*     0.9765*     0.9855*     0.9809*      0.0002       1.85*
+SVM             0.9913      0.9421      0.6983      0.6997     0.0000*        4.53
+DNN             0.9908      0.7641      0.7826      0.7496      0.0020        3.16
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X5 bin: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_bin_X5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9961     1.0000*      0.8127      0.8967     0.0000*        6.23
+XGBoost         0.9982      0.9939      0.9213      0.9563      0.0001       1.00*
+SVM            1.0000*     1.0000*     1.0000*     1.0000*     0.0000*        1.57
+DNN            1.0000*     1.0000*     1.0000*     1.0000*     0.0000*        3.06
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ X5 multi: TABLA DEL PAPER por filas (test dia 1; Time = ms por el sondeo mas cargado) -> tabla_paper_multi_X5.tex ================
+Model         Accuracy   Precision      Recall    F1-score         FPR   Time (ms)
+RF              0.9979      0.9380      0.9170      0.9223      0.0003        6.30
+XGBoost         0.9976      0.9320      0.8951      0.9036      0.0002       1.30*
+SVM            0.9984*     0.9627*     0.9247*     0.9386*     0.0000*        4.47
+DNN             0.9918      0.7092      0.7156      0.7123      0.0002        3.82
+  (* = mejor de la columna; en binario Precision/Recall/F1 de la clase ataque, en multiclase media macro)
+
+================ Por filas (como paso4), test dia 1 ================
+   X tarea modelo  filas    acc  acc_bal  precision  recall     f1  f1_macro  deteccion    fpr
+X0.1   bin     rf  50000 0.9004   0.9004     1.0000  0.8008 0.8894    0.8994     0.8008 0.0000
+X0.1   bin    xgb  50000 0.9982   0.9982     1.0000  0.9965 0.9982    0.9982     0.9965 0.0000
+X0.1   bin    svm  50000 0.9991   0.9991     1.0000  0.9982 0.9991    0.9991     0.9982 0.0000
+X0.1   bin    dnn  50000 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+X0.1 multi     rf  50491 0.9828   0.9643     0.9849  0.9643 0.9733    0.9733     0.9999 0.0004
+X0.1 multi    xgb  50491 0.9897   0.9814     0.9879  0.9814 0.9845    0.9845     0.9998 0.0000
+X0.1 multi    svm  50491 0.8956   0.7325     0.9338  0.7325 0.7217    0.7217     0.8152 0.0006
+X0.1 multi    dnn  50491 0.9927   0.9934     0.9856  0.9934 0.9893    0.9893     1.0000 0.0000
+X0.5   bin     rf  30151 0.9999   0.9997     1.0000  0.9994 0.9997    0.9998     0.9994 0.0000
+X0.5   bin    xgb  30151 0.9992   0.9978     1.0000  0.9955 0.9978    0.9987     0.9955 0.0000
+X0.5   bin    svm  30151 1.0000   1.0000     0.9998  1.0000 0.9999    0.9999     1.0000 0.0000
+X0.5   bin    dnn  30151 0.9998   0.9999     0.9990  1.0000 0.9995    0.9997     1.0000 0.0002
+X0.5 multi     rf  30151 0.9922   0.9635     0.9682  0.9635 0.9658    0.9658     0.9990 0.0000
+X0.5 multi    xgb  30151 0.9951   0.9814     0.9763  0.9814 0.9788    0.9788     0.9996 0.0000
+X0.5 multi    svm  30151 0.9619   0.7269     0.8509  0.7269 0.7273    0.7273     0.8146 0.0007
+X0.5 multi    dnn  30151 0.9637   0.9080     0.8774  0.9080 0.8653    0.8653     1.0000 0.0005
+  X1   bin     rf  27584 0.9878   0.9350     1.0000  0.8700 0.9305    0.9619     0.8700 0.0000
+  X1   bin    xgb  27584 0.9997   0.9998     0.9969  1.0000 0.9985    0.9991     1.0000 0.0003
+  X1   bin    svm  27584 0.9999   0.9997     0.9988  0.9996 0.9992    0.9996     0.9996 0.0001
+  X1   bin    dnn  27584 0.9998   0.9999     0.9977  1.0000 0.9988    0.9994     1.0000 0.0002
+  X1   bin    knn  27584 1.0000   1.0000     0.9996  1.0000 0.9998    0.9999     1.0000 0.0000
+  X1   bin    cnn  27584 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+  X1   bin    gru  27584 0.9999   1.0000     0.9992  1.0000 0.9996    0.9998     1.0000 0.0001
+  X1 multi     rf  27584 0.9954   0.9525     0.9742  0.9525 0.9616    0.9616     1.0000 0.0001
+  X1 multi    xgb  27584 0.9969   0.9708     0.9790  0.9708 0.9747    0.9747     0.9985 0.0000
+  X1 multi    svm  27584 0.9804   0.7271     0.9835  0.7271 0.7371    0.7371     0.8158 0.0000
+  X1 multi    dnn  27584 0.9803   0.9080     0.8795  0.9080 0.8669    0.8669     1.0000 0.0000
+  X1 multi    knn  27584 0.9951   0.9518     0.9694  0.9518 0.9594    0.9594     1.0000 0.0001
+  X1 multi    cnn  27584 0.9793   0.9013     0.8675  0.9013 0.8596    0.8596     1.0000 0.0006
+  X1 multi    gru  27584 0.9972   0.9908     0.9691  0.9908 0.9794    0.9794     1.0000 0.0010
+X1.5   bin     rf  26732 0.9881   0.9088     0.9993  0.8176 0.8993    0.9465     0.8176 0.0000
+X1.5   bin    xgb  26732 1.0000   1.0000     0.9994  1.0000 0.9997    0.9998     1.0000 0.0000
+X1.5   bin    svm  26732 1.0000   1.0000     0.9994  1.0000 0.9997    0.9998     1.0000 0.0000
+X1.5   bin    dnn  26732 0.9999   0.9999     0.9983  1.0000 0.9991    0.9995     1.0000 0.0001
+X1.5 multi     rf  26732 0.9970   0.9501     0.9810  0.9501 0.9626    0.9626     0.9994 0.0000
+X1.5 multi    xgb  26732 0.9965   0.9741     0.9543  0.9741 0.9623    0.9623     0.9994 0.0001
+X1.5 multi    svm  26732 0.9838   0.7089     0.9445  0.7089 0.7093    0.7093     0.8152 0.0000
+X1.5 multi    dnn  26732 0.9851   0.9050     0.8679  0.9050 0.8582    0.8582     1.0000 0.0011
+  X2   bin     rf  26301 0.9911   0.9105     1.0000  0.8209 0.9016    0.9485     0.8209 0.0000
+  X2   bin    xgb  26301 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+  X2   bin    svm  26301 0.9999   1.0000     0.9985  1.0000 0.9992    0.9996     1.0000 0.0001
+  X2   bin    dnn  26301 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+  X2 multi     rf  26301 0.9964   0.9267     0.9676  0.9267 0.9401    0.9401     1.0000 0.0002
+  X2 multi    xgb  26301 0.9987   0.9907     0.9749  0.9907 0.9824    0.9824     1.0000 0.0003
+  X2 multi    svm  26301 0.9890   0.7173     0.9758  0.7173 0.7270    0.7270     0.8132 0.0000
+  X2 multi    dnn  26301 0.9871   0.9071     0.8457  0.9071 0.8542    0.8542     1.0000 0.0027
+  X3   bin     rf  25873 0.9968   0.9530     1.0000  0.9061 0.9507    0.9745     0.9061 0.0000
+  X3   bin    xgb  25873 0.9931   0.8975     1.0000  0.7950 0.8858    0.9411     0.7950 0.0000
+  X3   bin    svm  25873 0.9998   0.9999     0.9954  1.0000 0.9977    0.9988     1.0000 0.0002
+  X3   bin    dnn  25873 0.9999   1.0000     0.9977  1.0000 0.9989    0.9994     1.0000 0.0001
+  X3 multi     rf  25873 0.9964   0.8926     0.9548  0.8926 0.9081    0.9081     1.0000 0.0002
+  X3 multi    xgb  25873 0.9991   0.9855     0.9765  0.9855 0.9809    0.9809     1.0000 0.0002
+  X3 multi    svm  25873 0.9913   0.6983     0.9421  0.6983 0.6997    0.6997     0.8121 0.0000
+  X3 multi    dnn  25873 0.9908   0.7826     0.7641  0.7826 0.7496    0.7496     1.0000 0.0020
+  X5   bin     rf  25534 0.9961   0.9064     1.0000  0.8127 0.8967    0.9473     0.8127 0.0000
+  X5   bin    xgb  25534 0.9982   0.9606     0.9939  0.9213 0.9563    0.9777     0.9213 0.0001
+  X5   bin    svm  25534 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+  X5   bin    dnn  25534 1.0000   1.0000     1.0000  1.0000 1.0000    1.0000     1.0000 0.0000
+  X5 multi     rf  25534 0.9979   0.9170     0.9380  0.9170 0.9223    0.9223     1.0000 0.0003
+  X5 multi    xgb  25534 0.9976   0.8951     0.9320  0.8951 0.9036    0.9036     1.0000 0.0002
+  X5 multi    svm  25534 0.9984   0.9247     0.9627  0.9247 0.9386    0.9386     1.0000 0.0000
+  X5 multi    dnn  25534 0.9918   0.7156     0.7092  0.7156 0.7123    0.7123     1.0000 0.0002
+
+--- % de arranques de cada ataque mitigados en <= 5 sondeos (simulados | reales) ---
+
+bin | rf:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100       95  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn         0        2  100      100    0      100    0        2    0        8  100      100    0        5
+UDP       100       99  100      100  100      100  100      100  100      100  100      100  100      100
+
+bin | xgb:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100       94  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100    0        3  100      100
+UDP       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+bin | svm:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+UDP        67      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+bin | dnn:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+UDP       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+multi | rf:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+UDP       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+multi | xgb:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+UDP       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+multi | svm:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn         0        2    0        3    0        3    0        3    0        2    0        3  100      100
+UDP        67      100    0      100    0      100    0      100    0      100  100      100  100      100
+
+multi | dnn:
+arranque real simulado real simulado real simulado real simulado real simulado real simulado real simulado
+X        X0.1     X0.1 X0.5     X0.5   X1       X1 X1.5     X1.5   X2       X2   X3       X3   X5       X5
+Label                                                                                                     
+LDAP      100      100  100      100  100      100  100      100  100      100  100      100  100      100
+MSSQL     100      100  100      100  100      100  100      100  100      100  100      100  100      100
+NetBIOS   100      100  100      100  100      100  100      100  100      100  100      100  100      100
+Syn       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+UDP       100      100  100      100  100      100  100      100  100      100  100      100  100      100
+
+bin | knn:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+bin | cnn:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+bin | gru:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+multi | knn:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+multi | cnn:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+multi | gru:
+arranque real simulado
+X          X1       X1
+Label                 
+LDAP      100      100
+MSSQL     100      100
+NetBIOS   100      100
+Syn       100      100
+UDP       100      100
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/resultados_openflow/

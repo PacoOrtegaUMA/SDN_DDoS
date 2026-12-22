@@ -1,0 +1,14 @@
+[
+ "ip_proto",
+ "Flow Duration",
+ "Total Fwd Packets",
+ "Total Backward Packets",
+ "Total Length of Fwd Packets",
+ "Total Length of Bwd Packets",
+ "Flow Bytes/s",
+ "Flow Packets/s",
+ "Fwd Packets/s",
+ "Bwd Packets/s",
+ "Average Packet Size",
+ "Down/Up Ratio"
+]

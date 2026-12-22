@@ -1,0 +1,189 @@
+pasoB4_estabilidad_syn.py v1.0  (2026-11-13 08:59)  XS=[0.5, 1, 1.5, 2, 3, 5]  MODELOS=['rf', 'xgb', 'svm', 'dnn']  SEMILLAS=[0, 1, 2, 3, 4]  ATAQUE=Syn
+
+######## X0.5 ########  train 38,889 filas, test 30,151 (962 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.400   benigno TCP train 1.000
+  rf semilla 0: F1 0.9993  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9992   cortes Down/Up 275 (67% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.9369  Syn 37.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   cortes Down/Up 280 (75% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.9998  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9998   cortes Down/Up 274 (76% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.9115  Syn 21.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9899   cortes Down/Up 276 (74% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 0.9576  Syn 57.1% -> con Down/Up del train 100.0%   F1 sin Syn 0.9992   cortes Down/Up 267 (75% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 0.9996  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9995   cortes Down/Up 26 (81% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 0.9941  Syn 99.7% -> con Down/Up del train 100.0%   F1 sin Syn 0.9931   cortes Down/Up 33 (79% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 0.9215  Syn 23.8% -> con Down/Up del train 100.0%   F1 sin Syn 0.9980   cortes Down/Up 42 (79% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 0.9912  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9891   cortes Down/Up 26 (69% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 0.9987  Syn 99.7% -> con Down/Up del train 100.0%   F1 sin Syn 0.9988   cortes Down/Up 26 (81% entre los dos Syn)   (1 s)
+  svm semilla 0: F1 0.9990  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9988   (0 s)
+  svm semilla 1: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 2: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 3: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (0 s)
+  svm semilla 4: F1 0.9989  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9987   (0 s)
+  dnn semilla 0: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (21 s)
+  dnn semilla 1: F1 0.9993  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9992   (12 s)
+  dnn semilla 2: F1 0.9998  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9998   (14 s)
+  dnn semilla 3: F1 0.9989  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9987   (17 s)
+  dnn semilla 4: F1 0.9997  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   (17 s)
+
+######## X1 ########  train 31,987 filas, test 27,584 (481 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.400   benigno TCP train 1.000
+  rf semilla 0: F1 0.9357  Syn 35.1% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 228 (85% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.9044  Syn 6.2% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 230 (87% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.9566  Syn 55.3% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 237 (82% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.9000  Syn 2.3% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 245 (85% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 217 (83% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 0.9998  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9998   cortes Down/Up 106 (88% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 0.9988  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9986   cortes Down/Up 90 (97% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 0.9971  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9964   cortes Down/Up 85 (56% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 0.9994  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   cortes Down/Up 133 (57% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 0.9983  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9979   cortes Down/Up 94 (82% entre los dos Syn)   (2 s)
+  svm semilla 0: F1 0.9990  Syn 99.8% -> con Down/Up del train 100.0%   F1 sin Syn 0.9990   (0 s)
+  svm semilla 1: F1 0.9990  Syn 99.8% -> con Down/Up del train 100.0%   F1 sin Syn 0.9990   (0 s)
+  svm semilla 2: F1 0.9558  Syn 55.3% -> con Down/Up del train 100.0%   F1 sin Syn 0.9990   (0 s)
+  svm semilla 3: F1 0.9992  Syn 99.8% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   (0 s)
+  svm semilla 4: F1 0.9992  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9990   (0 s)
+  dnn semilla 0: F1 0.9990  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9988   (20 s)
+  dnn semilla 1: F1 0.9996  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9995   (19 s)
+  dnn semilla 2: F1 0.9998  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9998   (25 s)
+  dnn semilla 3: F1 0.9998  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9998   (24 s)
+  dnn semilla 4: F1 0.9994  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   (34 s)
+
+######## X1.5 ########  train 29,680 filas, test 26,732 (321 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.400   benigno TCP train 1.000
+  rf semilla 0: F1 0.9087  Syn 10.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 294 (89% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.9077  Syn 9.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 311 (89% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.8993  Syn 1.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 307 (86% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.8993  Syn 1.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 320 (91% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 0.8993  Syn 1.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 314 (94% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 0.9200  Syn 20.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   cortes Down/Up 144 (98% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 0.9997  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 140 (76% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 0.9202  Syn 20.6% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 170 (95% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 0.9293  Syn 29.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   cortes Down/Up 168 (91% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 0.9520  Syn 51.4% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   cortes Down/Up 174 (67% entre los dos Syn)   (1 s)
+  svm semilla 0: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (0 s)
+  svm semilla 1: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (0 s)
+  svm semilla 2: F1 0.9994  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9993   (0 s)
+  svm semilla 3: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (0 s)
+  svm semilla 4: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (1 s)
+  dnn semilla 0: F1 0.9986  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9982   (38 s)
+  dnn semilla 1: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9989   (22 s)
+  dnn semilla 2: F1 0.9997  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   (21 s)
+  dnn semilla 3: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (21 s)
+  dnn semilla 4: F1 0.9997  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9996   (23 s)
+
+######## X2 ########  train 28,517 filas, test 26,301 (241 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.400   benigno TCP train 1.000
+  rf semilla 0: F1 0.9113  Syn 12.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 271 (92% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.9012  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 296 (92% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.9212  Syn 21.2% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 286 (88% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.9026  Syn 4.1% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 288 (93% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 0.8998  Syn 1.7% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 282 (93% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 119 (97% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 125 (92% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 128 (93% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 130 (95% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 120 (95% entre los dos Syn)   (1 s)
+  svm semilla 0: F1 0.9992  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9991   (0 s)
+  svm semilla 1: F1 0.9992  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9991   (1 s)
+  svm semilla 2: F1 0.9988  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9986   (0 s)
+  svm semilla 3: F1 0.9988  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9986   (0 s)
+  svm semilla 4: F1 0.9992  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9991   (0 s)
+  dnn semilla 0: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (43 s)
+  dnn semilla 1: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (48 s)
+  dnn semilla 2: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (40 s)
+  dnn semilla 3: F1 0.9996  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9995   (54 s)
+  dnn semilla 4: F1 0.9992  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9991   (35 s)
+
+######## X3 ########  train 27,360 filas, test 25,873 (161 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.400   benigno TCP train 1.000
+  rf semilla 0: F1 0.9255  Syn 26.7% -> con Down/Up del train 100.0%   F1 sin Syn 0.9979   cortes Down/Up 184 (93% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.9989  Syn 98.8% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 236 (90% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.9249  Syn 24.2% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 215 (93% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.9040  Syn 5.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 234 (95% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 0.9053  Syn 6.2% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 266 (93% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 0.8893  Syn 1.9% -> con Down/Up del train 100.0%   F1 sin Syn 0.9886   cortes Down/Up 123 (98% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 0.9977  Syn 97.5% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 132 (95% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 0.9005  Syn 1.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 114 (93% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 0.8980  Syn 1.9% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   cortes Down/Up 136 (91% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 0.9005  Syn 1.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 136 (92% entre los dos Syn)   (1 s)
+  svm semilla 0: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (0 s)
+  svm semilla 1: F1 0.9971  Syn 99.4% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (0 s)
+  svm semilla 2: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (0 s)
+  svm semilla 3: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (0 s)
+  svm semilla 4: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (0 s)
+  dnn semilla 0: F1 0.9983  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9979   (27 s)
+  dnn semilla 1: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (54 s)
+  dnn semilla 2: F1 0.9983  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9979   (51 s)
+  dnn semilla 3: F1 0.9977  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9972   (20 s)
+  dnn semilla 4: F1 0.9989  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9986   (48 s)
+
+######## X5 ########  train 26,440 filas, test 25,534 (102 Syn)
+Down/Up mediano: Syn train 0.102   Syn test 0.398   benigno TCP train 1.000
+  rf semilla 0: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 195 (94% entre los dos Syn)   (1 s)
+  rf semilla 1: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 230 (94% entre los dos Syn)   (1 s)
+  rf semilla 2: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 194 (93% entre los dos Syn)   (1 s)
+  rf semilla 3: F1 0.8967  Syn 2.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 216 (93% entre los dos Syn)   (1 s)
+  rf semilla 4: F1 0.8967  Syn 2.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 223 (96% entre los dos Syn)   (1 s)
+  xgb semilla 0: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 63 (97% entre los dos Syn)   (1 s)
+  xgb semilla 1: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 53 (96% entre los dos Syn)   (1 s)
+  xgb semilla 2: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 61 (95% entre los dos Syn)   (1 s)
+  xgb semilla 3: F1 0.8978  Syn 2.9% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 61 (97% entre los dos Syn)   (1 s)
+  xgb semilla 4: F1 0.9384  Syn 39.2% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   cortes Down/Up 60 (98% entre los dos Syn)   (1 s)
+  svm semilla 0: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 1: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 2: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 3: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  svm semilla 4: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (0 s)
+  dnn semilla 0: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (52 s)
+  dnn semilla 1: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (48 s)
+  dnn semilla 2: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (47 s)
+  dnn semilla 3: F1 1.0000  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 1.0000   (47 s)
+  dnn semilla 4: F1 0.9991  Syn 100.0% -> con Down/Up del train 100.0%   F1 sin Syn 0.9988   (48 s)
+
+================ Resumen: media (desviacion) de las semillas ================
+
+F1 binario
+X                 0.5            1.0            1.5            2.0            3.0            5.0
+modelo                                                                                          
+rf      0.961 (0.039)  0.939 (0.041)  0.903 (0.005)  0.907 (0.009)  0.932 (0.039)  0.897 (0.001)
+xgb     0.981 (0.033)  0.999 (0.001)  0.944 (0.034)  1.000 (0.000)  0.917 (0.045)  0.906 (0.018)
+svm     0.999 (0.001)  0.990 (0.019)  0.999 (0.000)  0.999 (0.000)  0.998 (0.000)  1.000 (0.000)
+dnn     0.999 (0.000)  1.000 (0.000)  0.999 (0.001)  1.000 (0.000)  0.998 (0.000)  1.000 (0.000)
+
+Deteccion de Syn
+X                 0.5            1.0            1.5            2.0            3.0            5.0
+modelo                                                                                          
+rf      0.631 (0.359)  0.398 (0.401)  0.047 (0.044)  0.084 (0.082)  0.322 (0.385)  0.025 (0.005)
+xgb     0.846 (0.340)  1.000 (0.000)  0.443 (0.336)  1.000 (0.000)  0.210 (0.428)  0.102 (0.162)
+svm     1.000 (0.000)  0.909 (0.199)  1.000 (0.000)  1.000 (0.000)  0.999 (0.003)  1.000 (0.000)
+dnn     1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)
+
+Deteccion de Syn con el Down/Up del train
+X                 0.5            1.0            1.5            2.0            3.0            5.0
+modelo                                                                                          
+rf      1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)
+xgb     1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)
+svm     1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)
+dnn     1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)
+
+F1 binario sin Syn
+X                 0.5            1.0            1.5            2.0            3.0            5.0
+modelo                                                                                          
+rf      0.997 (0.004)  1.000 (0.000)  1.000 (0.000)  1.000 (0.000)  1.000 (0.001)  1.000 (0.000)
+xgb     0.996 (0.004)  0.998 (0.001)  0.999 (0.000)  1.000 (0.000)  0.997 (0.005)  1.000 (0.000)
+svm     0.999 (0.001)  0.999 (0.000)  0.999 (0.000)  0.999 (0.000)  0.997 (0.000)  1.000 (0.000)
+dnn     0.999 (0.000)  0.999 (0.000)  0.999 (0.001)  1.000 (0.000)  0.998 (0.001)  1.000 (0.001)
+
+Fraccion de cortes Down/Up entre el Syn del train y el del test
+X                 0.5            1.0            1.5            2.0            3.0            5.0
+modelo                                                                                          
+rf      0.733 (0.037)  0.846 (0.018)  0.897 (0.031)  0.914 (0.018)  0.931 (0.018)  0.941 (0.015)
+xgb     0.776 (0.048)  0.760 (0.183)  0.854 (0.133)  0.944 (0.019)  0.938 (0.026)  0.966 (0.012)
+
+Minimo y maximo de la deteccion de Syn entre semillas
+X             0.5        1.0        1.5        2.0        3.0        5.0
+modelo                                                                  
+rf       22%-100%    2%-100%     2%-10%     2%-21%     5%-99%      2%-3%
+xgb      24%-100%  100%-100%   21%-100%  100%-100%     2%-98%     3%-39%
+svm     100%-100%   55%-100%  100%-100%  100%-100%   99%-100%  100%-100%
+dnn     100%-100%  100%-100%  100%-100%  100%-100%  100%-100%  100%-100%
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/resultados_openflow/estabilidad_syn

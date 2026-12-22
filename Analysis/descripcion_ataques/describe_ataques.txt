@@ -1,0 +1,168 @@
+describe_ataques.py v1.2  (2026-11-05 12:58)
+
+================ DIA 03_11 (atacante 172.16.0.5, victima 192.168.50.4) ================
+  CSV oficiales leidos en 35 s: LDAP, MSSQL, NetBIOS, Portmap, Syn, UDP, UDPLag
+    61,407,884 paquetes leidos en 121 s
+  Rafagas del atacante (mas de 1000 paq/s, huecos de hasta 60 s juntados, de 20 s o mas):
+    10:01:25-10:09:25 (  481 s,    7,708,797 paquetes, mediana   16,088 paq/s) -> franja: NetBIOS
+    10:21:54-10:29:54 (  481 s,    8,732,473 paquetes, mediana   18,438 paq/s) -> franja: LDAP
+    10:34:02-10:42:58 (  537 s,   11,929,447 paquetes, mediana   24,632 paq/s) -> franja: MSSQL
+    10:52:40-11:02:36 (  597 s,   14,519,998 paquetes, mediana   28,410 paq/s) -> franja: UDP
+    11:29:17-11:37:17 (  481 s,   17,304,440 paquetes, mediana   38,255 paq/s) -> franja: Syn
+  Donde caen las filas oficiales de cada etiqueta:
+    LDAP             1,915,122 filas: 100.0 % en la franja de LDAP, 0.0 % fuera
+    MSSQL            5,787,453 filas: 99.9 % en la franja de MSSQL, 0.1 % fuera
+    NetBIOS          3,657,497 filas: 100.0 % en la franja de NetBIOS, 0.0 % fuera
+    Portmap            186,960 filas: 99.3 % en la franja de NetBIOS, 0.6 % en la franja de Portmap, 0.2 % fuera   <-- !!
+    Syn              4,891,500 filas: 99.8 % en la franja de Syn, 0.2 % fuera
+    UDP              3,867,155 filas: 99.9 % en la franja de UDP, 0.1 % fuera
+    UDPLag               1,873 filas: 83.0 % en la franja de UDPLag, 17.0 % fuera
+  Trafico del atacante: 60,335,653 paquetes; fuera de las franjas: 131,264 (0.22 %)
+  Ningun tramo fuera de franja con mas de 1000 paq/s del atacante
+
+================ DIA 01_12 (atacante 172.16.0.5, victima 192.168.50.1) ================
+  CSV oficiales leidos en 58 s: DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NTP, DrDoS_NetBIOS, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, Syn, TFTP, UDP-lag
+    250,783,288 paquetes leidos en 422 s
+  !! etiquetas de FRANJAS que no estan en los CSV oficiales: ['WebDDoS']
+  Rafagas del atacante (mas de 1000 paq/s, huecos de hasta 60 s juntados, de 20 s o mas):
+    10:36:05-11:16:05 ( 2401 s,  107,232,068 paquetes, mediana    6,530 paq/s) -> franja: DrDoS_NTP, DrDoS_DNS
+    11:22:39-11:32:40 (  602 s,    9,981,821 paquetes, mediana   16,974 paq/s) -> franja: DrDoS_LDAP
+    11:37:15-11:47:58 (  644 s,    9,456,382 paquetes, mediana   15,624 paq/s) -> franja: DrDoS_MSSQL
+    11:50:44-12:00:45 (  602 s,    8,571,603 paquetes, mediana   14,586 paq/s) -> franja: DrDoS_NetBIOS
+    12:13:16-12:23:19 (  604 s,   17,678,592 paquetes, mediana   29,480 paq/s) -> franja: DrDoS_SNMP
+    12:26:51-12:37:19 (  629 s,    9,846,588 paquetes, mediana   13,338 paq/s) -> franja: DrDoS_SSDP
+    12:54:46-13:05:00 (  615 s,   11,703,803 paquetes, mediana   17,530 paq/s) -> franja: DrDoS_UDP
+    13:29:42-13:34:43 (  302 s,    6,520,904 paquetes, mediana   21,914 paq/s) -> franja: Syn
+    13:39:15-14:03:57 ( 1483 s,   68,680,114 paquetes, mediana   48,888 paq/s) -> franja: TFTP
+  Donde caen las filas oficiales de cada etiqueta:
+    DrDoS_DNS        5,071,011 filas: 99.6 % en la franja de DrDoS_DNS, 0.0 % en la franja de DrDoS_LDAP, 0.4 % fuera
+    DrDoS_LDAP          29,913 filas: 100.0 % en la franja de DrDoS_LDAP, 0.0 % fuera
+    DrDoS_MSSQL      4,522,492 filas: 99.5 % en la franja de DrDoS_MSSQL, 0.5 % en la franja de DrDoS_LDAP, 0.0 % fuera
+    DrDoS_NTP        1,202,642 filas: 99.2 % en la franja de DrDoS_NTP, 0.8 % fuera
+    DrDoS_NetBIOS       17,408 filas: 100.0 % en la franja de DrDoS_MSSQL, 0.0 % fuera   <-- !!
+    DrDoS_SNMP          12,789 filas: 100.0 % en la franja de DrDoS_NetBIOS, 0.0 % fuera   <-- !!
+    DrDoS_SSDP       2,610,611 filas: 98.6 % en la franja de DrDoS_SSDP, 1.1 % en la franja de DrDoS_SNMP, 0.3 % fuera
+    DrDoS_UDP            8,743 filas: 100.0 % en la franja de DrDoS_SSDP, 0.0 % fuera   <-- !!
+    Syn              1,582,289 filas: 100.0 % en la franja de Syn, 0.0 % fuera
+    TFTP            18,511,913 filas: 99.2 % en la franja de TFTP, 0.8 % en la franja de Syn, 0.0 % fuera
+    UDP-lag              6,606 filas: 100.0 % en la franja de DrDoS_UDP, 0.0 % fuera   <-- !!
+  Trafico del atacante: 250,020,197 paquetes; fuera de las franjas: 3,429,822 (1.37 %)
+  Tramos fuera de franja con mas de 1000 paq/s del atacante (huecos de <10 s juntados):
+    10:45:37-10:51:03 (326 s): 890,454 paquetes, 2,731 paq/s; filas oficiales: DrDoS_NTP 6,014
+    10:51:20-10:57:55 (395 s): 1,240,728 paquetes, 3,141 paq/s; filas oficiales: DrDoS_DNS 8,583, DrDoS_NTP 209
+    10:58:09-11:04:30 (381 s): 891,950 paquetes, 2,341 paq/s; filas oficiales: DrDoS_DNS 6,799
+    11:04:41-11:06:04 (83 s): 81,154 paquetes, 978 paq/s; filas oficiales: DrDoS_DNS 511
+
+---- Franjas y comprobacion ----
+  dia        ataque    desde    hasta  franja_s         cic primera_fila_oficial  pct_filas_oficiales_dentro  paq_s_min_antes  paq_s_medio  paq_s_min_despues
+03_11       Portmap 09:43:00 09:51:59       540 09:43-09:51             09:18:19                         0.6              2.3           14                1.4
+03_11       NetBIOS 10:01:25 10:09:25       481 10:00-10:09             10:01:48                       100.0              2.6        16027                9.5
+03_11          LDAP 10:21:54 10:29:54       481 10:21-10:30             10:19:10                       100.0              0.9        18231               16.6
+03_11         MSSQL 10:34:02 10:42:58       537 10:33-10:42             10:32:02                        99.9              2.5        22215              108.1
+03_11           UDP 10:52:40 11:02:36       597 10:53-11:03             10:52:00                        99.9             47.6        24362              209.6
+03_11        UDPLag 11:14:00 11:24:59       660 11:14-11:24             11:13:03                        83.0             11.0           11                4.2
+03_11           Syn 11:29:17 11:37:17       481 11:28-17:35             11:28:00                        99.8              1.7        35976                6.2
+01_12     DrDoS_NTP 10:36:05 10:45:36       572 10:35-10:45             09:17:11                        99.2              5.3       132550             2388.1
+01_12     DrDoS_DNS 11:06:04 11:16:04       601 10:52-11:05             10:51:39                        99.6            809.3        47078              136.5
+01_12    DrDoS_LDAP 11:22:39 11:32:40       602 11:22-11:32             11:22:40                       100.0              6.2        16581               18.3
+01_12   DrDoS_MSSQL 11:37:15 11:47:58       644 11:36-11:45             11:32:32                        99.5              9.6        14707               12.7
+01_12 DrDoS_NetBIOS 11:50:44 12:00:45       602 11:50-12:00             11:47:08                         0.0             12.7        14239               12.8
+01_12    DrDoS_SNMP 12:13:16 12:23:19       604 12:12-12:23             12:00:13                         0.0              9.1        29269               81.1
+01_12    DrDoS_SSDP 12:26:51 12:37:19       629 12:27-12:37             12:23:13                        98.6            167.8        15654               96.9
+01_12     DrDoS_UDP 12:54:46 13:05:00       615 12:45-13:09             12:36:57                         0.0             56.4        19031              139.8
+01_12       UDP-lag 13:10:26 13:15:30       305 13:11-13:15             13:04:45                         0.0             23.2           99               11.5
+01_12       WebDDoS 13:18:00 13:28:59       660 13:18-13:29                                              NaN             15.5           14                7.5
+01_12           Syn 13:29:42 13:34:43       302 13:29-13:34             13:30:30                       100.0              7.5        21592               15.4
+01_12          TFTP 13:39:15 14:03:57      1483 13:35-17:15             13:34:27                        99.2              7.3        46312              648.9
+
+---- Cuando y cuanto ----
+  dia        ataque    desde    hasta  seg_con_trafico  paquetes      MB  Mbit_s_medio  Mbit_s_pico  paq_s_medio  paq_s_pico
+03_11       Portmap 09:43:00 09:51:59              289      4050     1.2          0.03         0.42           14         860
+03_11       NetBIOS 10:01:25 10:09:25              481   7708797  2088.0         34.73        36.64        16027       17142
+03_11          LDAP 10:21:54 10:29:54              479   8732473 11152.5        186.26       190.12        18231       18704
+03_11         MSSQL 10:34:02 10:42:58              537  11929447  7356.7        109.60       128.91        22215       25975
+03_11           UDP 10:52:40 11:02:36              596  14519998  5883.4         78.97       139.60        24362       42990
+03_11        UDPLag 11:14:00 11:24:59              479      5184     1.7          0.03         0.54           11         120
+03_11           Syn 11:29:17 11:37:17              481  17304440  1039.2         17.28        19.21        35976       39784
+01_12     DrDoS_NTP 10:36:05 10:45:36              572  75818794 36333.1        508.15       929.76       132550      241970
+01_12     DrDoS_DNS 11:06:04 11:16:04              601  28294090 35966.5        478.76       523.71        47078       52656
+01_12    DrDoS_LDAP 11:22:39 11:32:40              602   9981821 12785.9        169.91       190.98        16581       18488
+01_12   DrDoS_MSSQL 11:37:15 11:47:58              643   9456382  5968.4         74.26        92.95        14707       18306
+01_12 DrDoS_NetBIOS 11:50:44 12:00:45              602   8571603  2320.0         30.83        33.63        14239       15608
+01_12    DrDoS_SNMP 12:13:16 12:23:19              604  17678592 16680.8        220.94       244.02        29269       32224
+01_12    DrDoS_SSDP 12:26:51 12:37:19              629   9846588  4014.2         51.05       133.37        15654       40923
+01_12     DrDoS_UDP 12:54:46 13:05:00              615  11703803  4748.6         61.77       119.60        19031       36884
+01_12       UDP-lag 13:10:26 13:15:30              305     30346    37.9          0.99         2.30           99         228
+01_12       WebDDoS 13:18:00 13:28:59              527      7338     1.9          0.03         0.18           14          62
+01_12           Syn 13:29:42 13:34:43              302   6520904   392.1         10.39        11.65        21592       24165
+01_12          TFTP 13:39:15 14:03:57             1483  68680114 38314.8        206.69       386.02        46312       86478
+
+---- Flujos de ataque ----
+  dia        ataque  flujos  flujos_nuevos_s_medio  flujos_nuevos_s_pico  abiertos_max_ataque  abiertos_max_total
+03_11       Portmap     682                   2.36                   208                  339                 584
+03_11       NetBIOS 3537913                7355.33                  8210               957155              957180
+03_11          LDAP 1823687                3807.28                  4085               484769              484875
+03_11         MSSQL 5343181                9950.06                 12509              1463455             1463699
+03_11           UDP 3840097                6443.12                 11712              1077477             1077548
+03_11        UDPLag    1016                   2.12                    26                  299                 667
+03_11           Syn 4205381                8743.00                 13525              1074710             1074853
+01_12     DrDoS_NTP 1179907                2062.77                  3991               327370              327393
+01_12     DrDoS_DNS 4589397                7636.27                  8825              1001620             1001712
+01_12    DrDoS_LDAP 2090932                3473.31                  4083               455479              455665
+01_12   DrDoS_MSSQL 4187792                6512.90                  8827               938530              938749
+01_12 DrDoS_NetBIOS 3908670                6492.81                  7547               852705              852844
+01_12    DrDoS_SNMP 4506952                7461.84                  9036              1010125             1010354
+01_12    DrDoS_SSDP 2627925                4177.94                 11129               744532              744547
+01_12     DrDoS_UDP 3090694                5025.52                 10087               817633              817664
+01_12       UDP-lag    4633                  15.19                    39                 2193                2488
+01_12       WebDDoS     349                   0.66                     5                  109                 415
+01_12           Syn 1993170                6599.90                  8914               838798              838953
+01_12          TFTP 4840363                3263.90                  9249               704636              704942
+
+---- Tamano de un flujo de ataque ----
+  dia        ataque  dur_media_s  dur_mediana_s  dur_p90_s  pct_menos_1ms  pct_menos_1s  paq_flujo_media  paq_flujo_mediana  bytes_flujo_media  bytes_flujo_mediana
+03_11       Portmap     1.264799       0.000004   0.000124           93.3          97.7             6.75                2.0               1810               1180.0
+03_11       NetBIOS     4.676529       0.000001   0.000049           94.7          94.8             2.18                2.0                590                542.0
+03_11          LDAP     4.603383       0.000001   0.000002           95.0          95.0             4.79                2.0               6116               3028.0
+03_11         MSSQL     2.735877       0.000001   0.000048           96.6          96.6             2.22                2.0               1360               1062.0
+03_11           UDP     0.093188       0.000732   0.216041           50.1         100.0             3.78                4.0               1532               1566.0
+03_11        UDPLag     0.828846       0.000003   0.000007           92.5          97.5             5.04                2.0               1615                838.0
+03_11           Syn     6.526051       0.000043   0.000122           92.6          92.8             4.11                2.0                247                120.0
+01_12     DrDoS_NTP     0.447100       0.001000   0.013919           50.0          99.2            64.26               40.0              30793              18848.0
+01_12     DrDoS_DNS     5.137174       0.000001   0.000048           94.0          94.0             6.17                2.0               7838               3028.0
+01_12    DrDoS_LDAP     5.373164       0.000001   0.000048           94.5          94.6             4.77                2.0               6115               3028.0
+01_12   DrDoS_MSSQL     4.358600       0.000001   0.000047           94.9          94.9             2.24                2.0               1408               1086.0
+01_12 DrDoS_NetBIOS     5.378606       0.000001   0.000048           93.8          93.8             2.19                2.0                594                542.0
+01_12    DrDoS_SNMP     5.226699       0.000002   0.000003           94.0          94.0             3.92                2.0               3701               3028.0
+01_12    DrDoS_SSDP     0.084204       0.000051   0.215887           51.0         100.0             3.75                4.0               1527               1566.0
+01_12     DrDoS_UDP     0.090422       0.000993   0.216285           50.0         100.0             3.79                4.0               1536               1566.0
+01_12       UDP-lag     0.196148       0.000003   0.000003           98.6          98.8             6.29                2.0               7925               3028.0
+01_12       WebDDoS     5.009090       0.000005   8.505817           60.5          66.8            23.05                2.0               4886               3028.0
+01_12           Syn     7.980552       0.000001   2.188173           89.6          89.8             3.27                2.0                197                120.0
+01_12          TFTP    17.700259      18.000735  18.125945            0.1           0.1            14.19               14.0               7917               7812.0
+
+---- Duplicados ----
+  dia        ataque  paquetes  pct_paq_duplicados  pct_flujos_1_paquete_real  pct_paq_duplicados_fondo
+03_11       Portmap      4050                49.7                       61.3                      45.7
+03_11       NetBIOS   7708797                50.0                       94.7                      43.8
+03_11          LDAP   8732473                38.0                       94.9                      44.8
+03_11         MSSQL  11929447                49.8                       96.3                      44.1
+03_11           UDP  14519998                50.0                       49.4                      46.8
+03_11        UDPLag      5184                49.8                       90.1                      42.9
+03_11           Syn  17304440                50.0                       58.7                      46.4
+01_12     DrDoS_NTP  75818794                29.4                        4.9                      46.7
+01_12     DrDoS_DNS  28294090                42.3                       94.0                      18.5
+01_12    DrDoS_LDAP   9981821                38.8                       94.4                      45.6
+01_12   DrDoS_MSSQL   9456382                49.6                       94.9                      45.7
+01_12 DrDoS_NetBIOS   8571603                50.0                       93.7                      46.5
+01_12    DrDoS_SNMP  17678592                49.9                       94.0                      47.5
+01_12    DrDoS_SSDP   9846588                50.0                       49.8                      47.1
+01_12     DrDoS_UDP  11703803                50.0                       49.3                      46.9
+01_12       UDP-lag     30346                50.0                       98.4                      44.2
+01_12       WebDDoS      7338                49.9                       57.9                      45.4
+01_12           Syn   6520904                50.0                       80.2                      43.2
+01_12          TFTP  68680114                50.0                        0.1                      46.1
+
+(paq_s_min_antes/despues = paquetes/s del atacante el minuto antes y despues de la franja, sin contar segundos de otras franjas (vacio si la de al lado esta pegada); si se parecen a paq_s_medio, el ataque se sale de la franja. abiertos_max = flujos que empiezan en la franja y estan abiertos a la vez como maximo, contando cada flujo desde su inicio hasta 120 s despues; '_total' incluye el trafico de fondo. pct_flujos_1_paquete_real = flujos que, quitando duplicados, son un solo paquete; _fondo = lo mismo en el trafico que no es del atacante. Duraciones en s.)
+
+[+] Resultados en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/descripcion_ataques/ (ataques.csv, ventanas.csv, perfil_<dia>.csv/.png/_zoom.png, describe_ataques.txt)

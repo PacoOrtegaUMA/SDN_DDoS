@@ -1,0 +1,327 @@
+mira_franjas.py v1.0  (2026-11-06 06:59)
+
+================ DIA 03_11 (2018-11-03; atacante 172.16.0.5, victima 192.168.50.4) ================
+
+  -- antes de PortMap 09:30:00-09:43:00 (03_11): 19,457 paquetes en toda la captura (24.9/s); 1,748 entre el atacante y la victima (2.2/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        vict->atac       ICMP      -        274  15.7%        1        66             1             1
+        atac->vict       ICMP      -        268  15.3%        1        57             1             1
+        atac->vict        TCP     PA        214  12.2%       13       213            13             1
+        vict->atac        TCP     PA        214  12.2%       13       394            13             1
+        vict->atac        TCP      A        188  10.8%       13        53            13             1
+        atac->vict        TCP      S        150   8.6%       73        45            50            54
+        vict->atac        TCP     RA        120   6.9%       60        40            37            53
+        atac->vict        TCP      A        112   6.4%       13        52            13             1
+        atac->vict        TCP      R         86   4.9%       43        40            20            41
+        vict->atac        TCP     FA         48   2.7%       13        52            13             1
+      ... y 5 grupos mas con 74 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict TCP 22: 490, atac TCP 22: 388, vict ICMP -: 274, atac ICMP -: 268, atac TCP 23: 10, vict TCP 23: 10
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 274, atac ICMP -: 268, vict TCP 27559: 68, vict TCP 33732: 52, vict TCP 32742: 46, vict TCP 38980: 46
+    Segundo con mas paquetes del atacante (09:40:12: 30):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        TCP      A          8  26.7%        1        52             1             1
+        atac->vict        TCP     PA          8  26.7%        1       318             1             1
+        vict->atac        TCP     PA          8  26.7%        1       588             1             1
+        vict->atac        TCP      A          6  20.0%        1        52             1             1
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac TCP 22: 16, vict TCP 22: 14
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): atac TCP 9584: 16, vict TCP 9584: 14
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.9 -> 38.91.108.49      TCP    443       658 (3.4 %)
+        172.217.9.230 -> 192.168.50.6      TCP  54975       635 (3.3 %)
+        172.217.9.226 -> 192.168.50.6      TCP  54965       608 (3.1 %)
+         192.168.50.6 -> 172.217.9.226     TCP    443       561 (2.9 %)
+         192.168.50.6 -> 172.217.9.230     TCP    443       468 (2.4 %)
+         192.168.50.6 -> 4.2.2.4           UDP     53       418 (2.1 %)
+           172.16.0.5 -> 192.168.50.4      TCP     22       388 (2.0 %)  <- atacante
+       192.168.50.253 -> 224.0.0.5          89      -       328 (1.7 %)
+         192.168.50.8 -> 4.2.2.4           UDP     53       328 (1.7 %)
+         192.168.50.6 -> 74.208.236.171    TCP     80       320 (1.6 %)
+    Filas oficiales que empiezan en la franja: 1,270 (127 entre el atacante y la victima)
+      por etiqueta: BENIGN 1,143, Portmap 127
+      atacante <-> victima, por etiqueta, protocolo y puerto de la victima:
+        Portmap          TCP     22       55
+        Portmap            0      0        6
+        Portmap          TCP     23        5
+        Portmap          UDP   5060        3
+        Portmap          TCP   2000        3
+        Portmap          TCP  20989        2
+        Portmap          TCP   1789        1
+        Portmap          TCP    632        1
+        Portmap          TCP   1433        1
+        Portmap          TCP   1611        1
+
+  -- PortMap (CIC) 09:43:00-09:52:00 (03_11): 28,285 paquetes en toda la captura (52.4/s); 4,050 entre el atacante y la victima (7.5/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        vict->atac       ICMP      -      1,182  29.2%        1       360             1             1
+        atac->vict        UDP      -        848  20.9%      418       674           255           409
+        atac->vict        TCP      S        512  12.6%      255        42            30           234
+        vict->atac        TCP     RA        492  12.1%      246        40            23           232
+        atac->vict       ICMP      -        472  11.7%        1        63             1             1
+        atac->vict        TCP     PA        128   3.2%        8       207             8             2
+        vict->atac        TCP      A        118   2.9%        8        53             8             2
+        vict->atac        TCP     PA        106   2.6%        9       378             8             2
+        atac->vict        TCP      A         74   1.8%        9        51             8             2
+        atac->vict        TCP      R         58   1.4%       29        40            12            29
+      ... y 3 grupos mas con 60 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,182, atac ICMP -: 472, vict TCP 22: 260, atac TCP 22: 228, atac UDP 137: 22, atac TCP 33434: 14
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,182, atac ICMP -: 472, atac TCP 63407: 434, vict TCP 63407: 432, atac UDP 523: 140, atac UDP 623: 48
+    Segundo con mas paquetes del atacante (09:48:06: 860):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        TCP      S        416  48.4%      208        40             1           208
+        vict->atac        TCP     RA        412  47.9%      206        40             1           206
+        atac->vict        TCP      A          8   0.9%        2        49             1             2
+        atac->vict       ICMP      -          4   0.5%        1        36             1             1
+        vict->atac       ICMP      -          4   0.5%        1        36             1             1
+        vict->atac        TCP     SA          4   0.5%        2        52             1             2
+        vict->atac        TCP     PA          4   0.5%        2       228             1             2
+        atac->vict        TCP     PA          2   0.2%        1        90             1             1
+        vict->atac        TCP      A          2   0.2%        1        52             1             1
+        atac->vict        TCP     FA          2   0.2%        1        52             1             1
+      ... y 1 grupos mas con 2 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac TCP 80: 12, vict TCP 80: 8, atac ICMP -: 4, vict ICMP -: 4, atac TCP 22: 4, vict TCP 22: 4
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): atac TCP 63407: 428, vict TCP 63407: 424, atac ICMP -: 4, vict ICMP -: 4
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.4 -> 172.16.0.5       ICMP      -     1,182 (4.2 %)  <- atacante
+          52.84.35.26 -> 192.168.50.9      TCP  55022       688 (2.4 %)
+         192.168.50.9 -> 52.84.35.26       TCP    443       546 (1.9 %)
+         172.217.11.6 -> 192.168.50.6      TCP  55104       525 (1.9 %)
+           172.16.0.5 -> 192.168.50.4     ICMP      -       472 (1.7 %)  <- atacante
+         192.168.50.4 -> 172.16.0.5        TCP  63407       432 (1.5 %)  <- atacante
+         192.168.50.6 -> 4.2.2.4           UDP     53       392 (1.4 %)
+         192.168.50.6 -> 172.217.11.6      TCP    443       374 (1.3 %)
+       172.217.10.226 -> 192.168.50.6      TCP  55096       363 (1.3 %)
+         192.168.50.8 -> 4.2.2.4           UDP     53       358 (1.3 %)
+    Filas oficiales que empiezan en la franja: 2,317 (1,053 entre el atacante y la victima)
+      por etiqueta: BENIGN 1,264, Portmap 1,053
+      atacante <-> victima, por etiqueta, protocolo y puerto de la victima:
+        Portmap          UDP    523       58
+        Portmap          TCP     22       27
+        Portmap          UDP    623       23
+        Portmap          UDP  53827       12
+        Portmap          UDP  60419       11
+        Portmap          UDP    137        8
+        Portmap          TCP  33434        7
+        Portmap          UDP  33434        6
+        Portmap          UDP  63665        5
+        Portmap          UDP  50115        5
+
+  -- antes de UDPLag 11:04:00-11:14:00 (03_11): 20,310 paquetes en toda la captura (33.9/s); 3,646 entre el atacante y la victima (6.1/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -      1,520  41.7%      511       413           359           248
+        vict->atac       ICMP      -        808  22.2%        1       356             1             1
+        atac->vict        TCP     PA        232   6.4%       12       194            12             1
+        vict->atac        TCP     PA        220   6.0%       12       346            12             1
+        vict->atac        TCP      A        212   5.8%       12        53            12             1
+        atac->vict       ICMP      -        210   5.8%        1        56             1             1
+        atac->vict        TCP      A        118   3.2%       12        52            12             1
+        atac->vict        TCP      S        108   3.0%       51        46            41            36
+        vict->atac        TCP     RA         82   2.2%       39        40            29            35
+        atac->vict        TCP      R         52   1.4%       26        40            16            26
+      ... y 4 grupos mas con 84 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 808, vict TCP 22: 492, atac TCP 22: 400, atac ICMP -: 210, atac UDP 58639: 46, atac UDP 38922: 46
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 808, atac UDP 61850: 288, atac ICMP -: 210, atac UDP 55622: 184, atac UDP 49140: 80, vict TCP 28798: 56
+    Segundo con mas paquetes del atacante (11:04:15: 242):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -        240  99.2%       69       388            69            17
+        vict->atac       ICMP      -          2   0.8%        1       386             1             1
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac UDP 28630: 18, atac UDP 10231: 18, atac UDP 13672: 18, atac UDP 43703: 18, atac UDP 37119: 18, atac UDP 51721: 18
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): atac UDP 39786: 6, atac UDP 39787: 6, atac UDP 39789: 6, atac UDP 39790: 6, atac UDP 39791: 6, atac UDP 39792: 6
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.9 -> 172.105.219.195   TCP    443     1,170 (5.8 %)
+         192.168.50.4 -> 172.16.0.5       ICMP      -       808 (4.0 %)  <- atacante
+         192.168.50.9 -> 8.8.8.8           UDP     53       538 (2.6 %)
+              8.8.8.8 -> 192.168.50.9      UDP  42207       538 (2.6 %)
+         192.168.50.8 -> 172.217.2.166     TCP    443       408 (2.0 %)
+           172.16.0.5 -> 192.168.50.4      TCP     22       400 (2.0 %)  <- atacante
+      172.105.219.195 -> 192.168.50.9      TCP  55864       398 (2.0 %)
+         192.168.50.8 -> 8.8.8.8           UDP     53       316 (1.6 %)
+         192.168.50.9 -> 172.105.199.237   TCP    443       282 (1.4 %)
+       192.168.50.253 -> 224.0.0.5          89      -       264 (1.3 %)
+    Filas oficiales que empiezan en la franja: 1,997 (872 entre el atacante y la victima)
+      por etiqueta: BENIGN 1,125, UDP 773, UDPLag 99
+      atacante <-> victima, por etiqueta, protocolo y puerto de la victima:
+        UDP              UDP  61850      121
+        UDP              TCP     22       24
+        UDPLag           TCP     22       17
+        UDPLag           UDP  61850       10
+        UDP              UDP  15147        6
+        UDP              UDP  18296        6
+        UDP              UDP  28859        6
+        UDP              UDP  57278        6
+        UDP              UDP  45143        6
+        UDP              UDP  49636        6
+
+  -- UDPLag (CIC) 11:14:00-11:25:00 (03_11): 33,304 paquetes en toda la captura (50.5/s); 5,184 entre el atacante y la victima (7.9/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -      2,000  38.6%      944       429           815           408
+        vict->atac       ICMP      -      1,222  23.6%        1       375             1             1
+        atac->vict        TCP     PA        386   7.4%       21       192            21             1
+        vict->atac        TCP     PA        354   6.8%       21       353            21             1
+        vict->atac        TCP      A        354   6.8%       21        53            21             1
+        atac->vict       ICMP      -        224   4.3%        1        57             1             1
+        atac->vict        TCP      A        194   3.7%       21        52            21             1
+        atac->vict        TCP      S        142   2.7%       67        47            47            41
+        vict->atac        TCP     RA         96   1.9%       47        40            27            40
+        atac->vict        TCP      R         72   1.4%       36        40            16            33
+      ... y 4 grupos mas con 140 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,222, vict TCP 22: 806, atac TCP 22: 674, atac ICMP -: 224, atac TCP 445: 14, atac UDP 23170: 14
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,222, atac UDP 61850: 238, atac ICMP -: 224, vict TCP 53585: 50, vict TCP 40883: 48, vict TCP 39272: 46
+    Segundo con mas paquetes del atacante (11:14:20: 120):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -         96  80.0%       24       588            24            12
+        vict->atac       ICMP      -         10   8.3%        1       576             1             1
+        atac->vict        TCP      A          4   3.3%        1        52             1             1
+        vict->atac        TCP     PA          2   1.7%        1      1028             1             1
+        atac->vict        TCP     PA          2   1.7%        1       700             1             1
+        vict->atac        TCP      A          2   1.7%        1        52             1             1
+        atac->vict        TCP      S          2   1.7%        1        40             1             1
+        vict->atac        TCP     RA          2   1.7%        1        40             1             1
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 10, atac UDP 31297: 8, atac UDP 22378: 8, atac UDP 5848: 8, atac UDP 37599: 8, atac UDP 4924: 8
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 10, atac TCP 40883: 6, atac UDP 48381: 6, atac UDP 49440: 6, atac UDP 32784: 6, atac UDP 43994: 6
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.4 -> 172.16.0.5       ICMP      -     1,222 (3.7 %)  <- atacante
+         192.168.50.9 -> 221.122.115.63    TCP    443     1,146 (3.4 %)
+         192.168.50.9 -> 122.225.115.203   TCP    443     1,124 (3.4 %)
+         192.168.50.9 -> 122.225.115.206   TCP    443       852 (2.6 %)
+           172.16.0.5 -> 192.168.50.4      TCP     22       674 (2.0 %)  <- atacante
+         192.168.50.6 -> 4.2.2.4           UDP     53       552 (1.7 %)
+         192.168.50.8 -> 172.217.7.2       TCP    443       466 (1.4 %)
+         192.168.50.8 -> 4.2.2.4           UDP     53       454 (1.4 %)
+         192.168.50.9 -> 122.246.20.206    TCP    443       350 (1.1 %)
+      122.225.115.206 -> 192.168.50.9      TCP  47690       318 (1.0 %)
+    Filas oficiales que empiezan en la franja: 3,480 (1,555 entre el atacante y la victima)
+      por etiqueta: BENIGN 1,925, UDPLag 1,555
+      atacante <-> victima, por etiqueta, protocolo y puerto de la victima:
+        UDPLag           UDP  61850       97
+        UDPLag           TCP     22       68
+        UDPLag           UDP  23170        7
+        UDPLag             0      0        6
+        UDPLag           UDP  60446        6
+        UDPLag           TCP     23        4
+        UDPLag           TCP    445        4
+        UDPLag           UDP  12705        3
+        UDPLag           UDP  12459        3
+        UDPLag           UDP  10712        3
+
+  (dia 03_11 en 39 s)
+
+================ DIA 01_12 (2018-12-01; atacante 172.16.0.5, victima 192.168.50.1) ================
+
+  -- antes de UDP-lag 13:05:30-13:10:26 (01_12): 15,109 paquetes en toda la captura (51.0/s); 5,852 entre el atacante y la victima (19.8/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -      1,822  31.1%      745      1039           253           603
+        vict->atac       ICMP      -      1,010  17.3%        1       312             1             1
+        atac->vict  UDP(frag)      -        964  16.5%        1      1054             1             1
+        atac->vict       ICMP      -        492   8.4%        1        82             1             1
+        atac->vict        TCP     PA        312   5.3%       32       260            32             2
+        vict->atac        TCP      A        288   4.9%       32        52            32             2
+        vict->atac        TCP     PA        260   4.4%       32       551            32             2
+        atac->vict        TCP      A        248   4.2%       39        52            39             2
+        atac->vict        TCP      S        134   2.3%       54        54            52            15
+        vict->atac        TCP     SA         90   1.5%       37        60            37             2
+      ... y 6 grupos mas con 232 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,010, atac UDP(frag) -: 964, atac ICMP -: 492, vict TCP 22: 482, atac TCP 22: 416, atac TCP 80: 316
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,010, atac UDP 672: 964, atac UDP(frag) -: 964, atac ICMP -: 492, atac UDP 46443: 80, atac TCP 35687: 44
+    Segundo con mas paquetes del atacante (13:06:01: 166):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        UDP      -        130  78.3%       34       386            33            13
+        atac->vict        TCP      A         10   6.0%        2        52             2             1
+        atac->vict        TCP     PA          6   3.6%        2       568             2             1
+        vict->atac        TCP     PA          6   3.6%        2      1125             2             1
+        atac->vict        TCP      S          4   2.4%        2        60             2             1
+        vict->atac        TCP     SA          4   2.4%        2        60             2             1
+        vict->atac        TCP      A          4   2.4%        2        52             2             1
+        vict->atac       ICMP      -          2   1.2%        1       467             1             1
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac TCP 80: 20, vict TCP 80: 14, atac UDP 52091: 14, atac UDP 35714: 14, atac UDP 58238: 14, atac UDP 65180: 12
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): atac UDP 46443: 12, atac TCP 55020: 12, atac UDP 47581: 8, vict TCP 55020: 8, atac TCP 37210: 8, atac UDP 47583: 6
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.1 -> 172.16.0.5       ICMP      -     1,010 (6.7 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1      UDP      -       964 (6.4 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1     ICMP      -       492 (3.3 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1      TCP     22       416 (2.8 %)  <- atacante
+        172.217.0.226 -> 192.168.50.8      TCP  59686       332 (2.2 %)
+           172.16.0.5 -> 192.168.50.1      TCP     80       316 (2.1 %)  <- atacante
+         192.168.50.6 -> 172.217.12.162    TCP    443       283 (1.9 %)
+         192.168.50.8 -> 4.2.2.4           UDP     53       272 (1.8 %)
+         192.168.50.8 -> 172.217.0.226     TCP    443       236 (1.6 %)
+         192.168.50.8 -> 74.208.236.171    TCP     80       224 (1.5 %)
+    Filas oficiales que empiezan en la franja: ninguna
+
+  -- UDP-lag (rafaga) 13:10:26-13:15:31 (01_12): 44,941 paquetes en toda la captura (147.3/s); 30,346 entre el atacante y la victima (99.5/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict  UDP(frag)      -     17,640  58.1%        1      1307             1             1
+        atac->vict        UDP      -      9,126  30.1%    4,542      1499         4,266         4,404
+        vict->atac       ICMP      -      1,138   3.8%        1       346             1             1
+        atac->vict       ICMP      -        528   1.7%        1        82             1             1
+        atac->vict        TCP     PA        384   1.3%       43       234            43             2
+        vict->atac        TCP      A        382   1.3%       45        52            45             2
+        vict->atac        TCP     PA        314   1.0%       43       488            43             2
+        atac->vict        TCP      A        304   1.0%       48        52            48             2
+        atac->vict        TCP      S        148   0.5%       64        56            64            14
+        vict->atac        TCP     SA        120   0.4%       49        60            49             2
+      ... y 5 grupos mas con 262 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac UDP(frag) -: 17,640, vict ICMP -: 1,138, vict TCP 22: 658, atac TCP 22: 568, atac ICMP -: 528, atac TCP 80: 338
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): atac UDP(frag) -: 17,640, vict ICMP -: 1,138, atac ICMP -: 528, atac UDP 672: 508, vict TCP 45512: 44, vict TCP 34713: 42
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+           172.16.0.5 -> 192.168.50.1      UDP      -    17,640 (39.3 %)  <- atacante
+         192.168.50.1 -> 172.16.0.5       ICMP      -     1,138 (2.5 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1      TCP     22       568 (1.3 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1     ICMP      -       528 (1.2 %)  <- atacante
+         172.217.10.6 -> 192.168.50.7      TCP  52178       453 (1.0 %)
+         192.168.50.6 -> 172.217.10.6      TCP    443       446 (1.0 %)
+         192.168.50.7 -> 172.217.10.6      TCP    443       428 (1.0 %)
+         172.217.10.6 -> 192.168.50.6      TCP  57938       419 (0.9 %)
+         192.168.50.7 -> 4.2.2.4           UDP     53       350 (0.8 %)
+           172.16.0.5 -> 192.168.50.1      TCP     80       338 (0.8 %)  <- atacante
+    Filas oficiales que empiezan en la franja: ninguna
+
+  -- WebDDoS (CIC) 13:18:00-13:29:00 (01_12): 26,714 paquetes en toda la captura (40.5/s); 7,338 entre el atacante y la victima (11.1/s)
+    Atacante <-> victima, por sentido, protocolo y flags TCP:
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        vict->atac       ICMP      -      1,464  20.0%        1       194             1             1
+        atac->vict       ICMP      -      1,104  15.0%        1        82             1             1
+        vict->atac        TCP      A        800  10.9%      102        52           102             2
+        atac->vict        TCP     PA        792  10.8%       97       245            97             2
+        vict->atac        TCP     PA        674   9.2%      101       520           101             2
+        atac->vict        TCP      A        670   9.1%      113        52           113             2
+        atac->vict        UDP      -        404   5.5%      202      1186            81           166
+        atac->vict  UDP(frag)      -        296   4.0%        1       727             1             1
+        atac->vict        TCP      S        296   4.0%      138        57           134            24
+        vict->atac        TCP     SA        264   3.6%      114        59           114             2
+      ... y 7 grupos mas con 574 paquetes
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,464, vict TCP 22: 1,322, atac TCP 22: 1,154, atac ICMP -: 1,104, atac TCP 80: 832, vict TCP 80: 630
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict ICMP -: 1,464, atac ICMP -: 1,104, atac UDP(frag) -: 296, atac UDP 672: 244, vict TCP 16828: 48, vict TCP 17316: 46
+    Segundo con mas paquetes del atacante (13:22:29: 62):
+           sentido      proto  flags   paquetes      %   flujos bytes/paq puertos atac. puertos vict.
+        atac->vict        TCP     PA         12  19.4%        3       235             3             2
+        vict->atac        TCP      A         12  19.4%        3        52             3             2
+        atac->vict        TCP      A         10  16.1%        3        52             3             1
+        vict->atac        TCP     PA          8  12.9%        3       672             3             2
+        atac->vict        TCP      S          6   9.7%        3        60             3             1
+        vict->atac        TCP     SA          6   9.7%        3        60             3             1
+        atac->vict       ICMP      -          4   6.5%        1        84             1             1
+        vict->atac       ICMP      -          4   6.5%        1        84             1             1
+      puertos de la victima mas usados (sentido, proto, puerto: paquetes): atac TCP 80: 20, vict TCP 80: 14, vict TCP 22: 12, atac TCP 22: 8, atac ICMP -: 4, vict ICMP -: 4
+      puertos del atacante mas usados (sentido, proto, puerto: paquetes): vict TCP 42920: 12, atac TCP 42920: 8, atac TCP 51452: 8, atac TCP 33256: 8, vict TCP 51452: 6, vict TCP 33256: 6
+    Toda la captura, pares con mas paquetes (origen -> destino, protocolo, puerto destino):
+         192.168.50.1 -> 172.16.0.5       ICMP      -     1,464 (5.5 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1      TCP     22     1,154 (4.3 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1     ICMP      -     1,104 (4.1 %)  <- atacante
+           172.16.0.5 -> 192.168.50.1      TCP     80       832 (3.1 %)  <- atacante
+         192.168.50.6 -> 172.217.10.98     TCP    443       724 (2.7 %)
+       172.217.12.162 -> 192.168.50.7      TCP  52166       527 (2.0 %)
+         192.168.50.7 -> 172.217.12.162    TCP    443       480 (1.8 %)
+         192.168.50.8 -> 4.2.2.4           UDP     53       376 (1.4 %)
+         192.168.50.8 -> 172.217.10.98     TCP    443       353 (1.3 %)
+         192.168.50.7 -> 4.2.2.4           UDP     53       326 (1.2 %)
+    Filas oficiales que empiezan en la franja: ninguna
+
+  (dia 01_12 en 68 s)
+
+[+] Guardado en /home/fozamorano/Proyectos/DDoS/CICDDoS2019_CSV/descripcion_ataques/mira_franjas.txt

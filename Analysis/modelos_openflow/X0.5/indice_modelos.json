@@ -1,0 +1,144 @@
+[
+ {
+  "tarea": "bin",
+  "modelo": "rf",
+  "fichero": "rf_bin.pkl",
+  "escalado": false,
+  "secuencia": false,
+  "scaler": "scaler_bin.pkl",
+  "features": "features_bin.json",
+  "clases": [
+   "benigno",
+   "ataque"
+  ],
+  "params": {
+   "max_depth": 10,
+   "max_features": "sqrt",
+   "min_samples_leaf": 1
+  }
+ },
+ {
+  "tarea": "bin",
+  "modelo": "xgb",
+  "fichero": "xgb_bin.pkl",
+  "escalado": false,
+  "secuencia": false,
+  "scaler": "scaler_bin.pkl",
+  "features": "features_bin.json",
+  "clases": [
+   "benigno",
+   "ataque"
+  ],
+  "params": {
+   "learning_rate": 0.3,
+   "max_depth": 4,
+   "n_estimators": 200
+  }
+ },
+ {
+  "tarea": "bin",
+  "modelo": "svm",
+  "fichero": "svm_bin.pkl",
+  "escalado": true,
+  "secuencia": false,
+  "scaler": "scaler_bin.pkl",
+  "features": "features_bin.json",
+  "clases": [
+   "benigno",
+   "ataque"
+  ],
+  "params": {
+   "C": 10,
+   "gamma": "scale"
+  }
+ },
+ {
+  "tarea": "bin",
+  "modelo": "dnn",
+  "fichero": "dnn_bin.keras",
+  "escalado": true,
+  "secuencia": false,
+  "scaler": "scaler_bin.pkl",
+  "features": "features_bin.json",
+  "clases": [
+   "benigno",
+   "ataque"
+  ],
+  "params": {}
+ },
+ {
+  "tarea": "multi",
+  "modelo": "rf",
+  "fichero": "rf_multi.pkl",
+  "escalado": false,
+  "secuencia": false,
+  "scaler": "scaler_multi.pkl",
+  "features": "features_multi.json",
+  "clases": [
+   "benigno",
+   "exploit-tcp",
+   "exploit-udp",
+   "reflexion"
+  ],
+  "params": {
+   "max_depth": 20,
+   "max_features": "sqrt",
+   "min_samples_leaf": 5
+  }
+ },
+ {
+  "tarea": "multi",
+  "modelo": "xgb",
+  "fichero": "xgb_multi.pkl",
+  "escalado": false,
+  "secuencia": false,
+  "scaler": "scaler_multi.pkl",
+  "features": "features_multi.json",
+  "clases": [
+   "benigno",
+   "exploit-tcp",
+   "exploit-udp",
+   "reflexion"
+  ],
+  "params": {
+   "learning_rate": 0.05,
+   "max_depth": 4,
+   "n_estimators": 200
+  }
+ },
+ {
+  "tarea": "multi",
+  "modelo": "svm",
+  "fichero": "svm_multi.pkl",
+  "escalado": true,
+  "secuencia": false,
+  "scaler": "scaler_multi.pkl",
+  "features": "features_multi.json",
+  "clases": [
+   "benigno",
+   "exploit-tcp",
+   "exploit-udp",
+   "reflexion"
+  ],
+  "params": {
+   "C": 100,
+   "gamma": 1
+  }
+ },
+ {
+  "tarea": "multi",
+  "modelo": "dnn",
+  "fichero": "dnn_multi.keras",
+  "escalado": true,
+  "secuencia": false,
+  "scaler": "scaler_multi.pkl",
+  "features": "features_multi.json",
+  "clases": [
+   "benigno",
+   "exploit-tcp",
+   "exploit-udp",
+   "reflexion"
+  ],
+  "params": {}
+ }
+]
