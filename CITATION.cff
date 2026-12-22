@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SDN_DDoS: Lightweight In-Controller DDoS Detection and Mitigation in SDN (code, models and results)"
+authors:
+  - family-names: "Ortega-Zamorano"
+    given-names: "Francisco"
+    affiliation: "Universidad de Málaga"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/PacoOrtegaUMA/SDN_DDoS"
+version: "1.0"
+date-released: 2026-12-22

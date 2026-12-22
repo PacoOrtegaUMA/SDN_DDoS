@@ -153,3 +153,9 @@ To run the controller on its own:
 python3 controlador_ddos.py --X 1
 sudo python3 lanza_ataques.py --depth 4 --n 10
 ```
+
+## License
+
+Copyright (C) 2026 Francisco Ortega-Zamorano.
+The code, trained models and results in this repository are distributed under
+the GNU General Public License v3.0 or later (see `LICENSE`).
