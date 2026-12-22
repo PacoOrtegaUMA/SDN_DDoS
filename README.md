@@ -116,7 +116,8 @@ keeps them, as in the literature.
 
 ## Requirements
 
-- Python 3 with the packages in `requirements.txt`. TensorFlow is only needed
+- Python 3.12 with the packages in `requirements.txt`. The saved models need the
+  same scikit-learn and XGBoost versions. TensorFlow is only needed
   for the DNN, CNN and GRU models. The scripts that use it select the GPU with
   `CUDA_VISIBLE_DEVICES` at the top.
 - CICFlowMeter V4 (baseline only), built from
