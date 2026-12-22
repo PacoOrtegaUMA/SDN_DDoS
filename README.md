@@ -3,6 +3,9 @@
 This repository contains the code, trained models and results of the paper
 *Lightweight In-Controller DDoS Detection and Mitigation in SDN* (under review).
 
+Archived version of this repository: https://doi.org/10.5281/zenodo.25529242.
+Datasets: https://doi.org/10.5281/zenodo.25529600.
+
 The detector runs inside the SDN controller and uses only the counters of
 OpenFlow 1.3 rules. The steps are:
 
@@ -92,7 +95,8 @@ the large datasets created from it, go inside `Analysis/` (see *Data* below).
 | `PoC/log_ctrl_PoC_sindup.zip` | Proof-of-concept battery (X ∈ {0.1, 0.5, 1, 2, 3, 5} s, depths 2, 4 and 6, 40 attacks per combination). Unzip it in `PoC/` before running `graficas_bateria.py` |
 
 The datasets `dataset_openflow/` and `dataset_v4_franjas/` are too large for
-GitHub. They are on Zenodo (DOI to be added). Unzip them into `Analysis/`, or
+GitHub. They are on Zenodo, https://doi.org/10.5281/zenodo.25529600. Unzip them
+into `Analysis/`, or
 rebuild them with `pasoB1_dataset_openflow.py` and `paso2_crea_dataset.py`.
 
 ## Data
